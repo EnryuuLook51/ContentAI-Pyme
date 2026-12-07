@@ -1,0 +1,11 @@
+{
+  "descripcion": "Casos del estudio comparativo. Las empresas TecnoBarrio y AgroVerde Santa son SINTÉTICAS (is_synthetic = 1). Cada caso se genera con las tres estrategias de prompt.",
+  "casos": [
+    {"codigo": "CASO-01", "empresa": "TecnoBarrio", "producto": "Mantenimiento preventivo de computadoras", "publico": "Pequeños negocios de la zona", "tipo": "social_media_post", "canal": "facebook", "instruccion": "Conseguir consultas sobre el servicio de mantenimiento antes de fin de año"},
+    {"codigo": "CASO-02", "empresa": "TecnoBarrio", "producto": "Formateo e instalación de programas", "publico": "Hogares con estudiantes", "tipo": "promotional_message", "canal": "whatsapp_business", "instruccion": "Invitar a las familias a dejar lista la computadora antes del inicio de clases"},
+    {"codigo": "CASO-03", "empresa": "TecnoBarrio", "producto": "Mantenimiento preventivo de computadoras", "publico": "Pequeños negocios de la zona", "tipo": "commercial_email", "canal": "email_marketing", "instruccion": "Presentar el servicio a bodegas y librerías que aún no son clientes"},
+    {"codigo": "CASO-04", "empresa": "AgroVerde Santa", "producto": "Fertilizante orgánico foliar", "publico": "Pequeños productores agrícolas", "tipo": "product_description", "canal": "web_landing", "instruccion": "Describir el producto para la página web destacando su origen orgánico"},
+    {"codigo": "CASO-05", "empresa": "AgroVerde Santa", "producto": "Asesoría técnica en chacra", "publico": "Pequeños productores agrícolas", "tipo": "ad_copy", "canal": "facebook", "instruccion": "Conseguir que los agricultores agenden una visita técnica"},
+    {"codigo": "CASO-06", "empresa": "AgroVerde Santa", "producto": "Fertilizante orgánico foliar", "publico": "Pequeños productores agrícolas", "tipo": "social_media_post", "canal": "instagram", "instruccion": "Dar a conocer el fertilizante entre productores jóvenes del valle"}
+  ]
+}

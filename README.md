@@ -1,121 +1,169 @@
 # ContentAI-PYME · Grupo 07
 
-Plataforma web para generar publicaciones comerciales a partir del contexto de una PYME.
+Plataforma web para generar contenido comercial con inteligencia artificial a partir del perfil digital de una PYME (empresa, marca, público objetivo y catálogo). Curso **Aplicaciones Distribuidas I** — Universidad Nacional del Santa.
 
-El proyecto construye un perfil digital de la empresa (actividad, marca, público objetivo y catálogo) y usa esa información para generar una publicación para redes sociales, guardarla y volver a consultarla.
+**Segundo avance (semana 11):** aplicación Laravel 12 (MVC) conectada a MySQL, con CRUD de los módulos centrales, validaciones del lado del servidor, autenticación con roles y **integración real con Google Gemini**, incluido el registro de cada interacción para la evaluación experimental.
 
-## Estado actual
+## Qué hace
 
-Prototipo funcional del primer avance. El recorrido implementado es:
-
-**iniciar sesión → guardar contexto empresarial → registrar un producto o servicio → generar una publicación → persistirla → consultarla**
-
-La generación es **simulada**: una plantilla local determinista compone el texto con el contexto autorizado. No se llama a ningún proveedor de IA y la interfaz lo indica como resultado ilustrativo.
-
-Fuera de este corte quedan campañas, métricas comerciales, edición avanzada, aprobación, descarte, formatos adicionales y publicación automática.
-
-## Stack
-
-| Capa | Implementación actual |
+| Módulo | Funcionalidad |
 |---|---|
-| Frontend | HTML, CSS y JavaScript nativo, sin build ni framework |
-| Backend | PHP 8.1+ nativo con PDO/MySQL, sesiones y CSRF; sin Composer |
-| Base de datos | MySQL o MariaDB (`BaseDatos/contenAI_bd.sql`) |
+| Acceso | Inicio y cierre de sesión, cuentas activas/inactivas, 4 roles (administrador, gestor PYME, creador de contenido, evaluador) |
+| Perfil de la PYME | Empresa e identidad de marca, públicos objetivo, productos y servicios, campañas (CRUD con validación) |
+| Generación con IA | 11 tipos de contenido, 6 canales, 3 estrategias de prompt (genérica, estructurada, contextualizada) y modo experimento |
+| Revisión | Historial, detalle, edición como nueva versión (la original de la IA se conserva), aprobación y descarte |
+| Investigación | Evaluación ciega (escala 1–5) y panel de resultados preliminares por estrategia |
+| Administración | Usuarios, registro de interacciones con la IA y auditoría |
 
-El stack objetivo documentado para producción es Laravel + PostgreSQL + React/TypeScript. El prototipo actual no es esa migración y no debe presentarse como tal.
+## Requisitos
 
-## Estructura
+- PHP 8.2 o superior con las extensiones `pdo_mysql`, `mbstring`, `openssl`, `curl`, `xml`, `fileinfo` y `intl`
+- Composer 2
+- MySQL 8.0.16+ o MariaDB 10.4+ (XAMPP o Laragon sirven)
+- Una clave de API de Google Gemini: <https://aistudio.google.com/apikey>
 
-```text
-backend/        API PHP por capas, autoload propio y pruebas manuales del contrato
-frontend/       interfaz, navegación por hash y cliente HTTP de la API
-BaseDatos/      esquema MySQL, datos de demostración y diccionario de datos
-entregas/       reparto de responsabilidades y especificación UX/UI
-ContentAI-PYME.md   descripción funcional del producto
+## Instalación
+
+```bash
+git clone https://github.com/EnryuuLook51/ContentAI-Pyme.git
+cd ContentAI-Pyme
+composer install
+cp .env.example .env        # en Windows: copy .env.example .env
+php artisan key:generate
 ```
 
-El backend está separado en `src/Http` (peticiones, respuestas, rutas y controladores), `src/Security` (sesión, CSRF y autorización), `src/Repositories` (PDO), `src/Services` (reglas de negocio) y `src/Support`. La generación se define mediante la interfaz `ContentGenerator` y hoy usa `TemplateContentGenerator`. Ver [`backend/README.md`](backend/README.md).
+### Base de datos
 
-## Puesta en marcha
+1. Crea la base de datos vacía:
 
-Requisitos: PHP con `pdo_mysql`, MySQL o MariaDB y Node.js para el servidor estático del frontend.
+   ```sql
+   CREATE DATABASE contentai_pyme CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
 
-### 1. Base de datos
+2. Configura la conexión en `.env`:
 
-```sh
-mysql -u root -p < BaseDatos/contenAI_bd.sql
-mysql -u root -p < BaseDatos/demo_data.sql
+   ```dotenv
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=contentai_pyme
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+3. Crea las tablas y carga los datos de demostración:
+
+   ```bash
+   php artisan migrate --seed
+   ```
+
+   Para empezar de cero: `php artisan migrate:fresh --seed` (borra todos los datos).
+
+Las migraciones están en `database/migrations` y reproducen el esquema de `BaseDatos/contentai_pyme_avance2.sql`.
+
+### Inteligencia artificial (Google Gemini)
+
+Agrega tu clave en `.env`. **No la subas nunca al repositorio** (`.env` está en `.gitignore`).
+
+```dotenv
+GEMINI_API_KEY=tu_clave
+GEMINI_MODEL=gemini-3.5-flash-lite
+GEMINI_TEMPERATURE=0.7
+GEMINI_MAX_OUTPUT_TOKENS=2048
+GEMINI_TIMEOUT=60
+AI_REQUESTS_PER_MINUTE=10
 ```
 
-El primer script contiene `DROP TABLE`: úsalo solo para crear la base desde cero. Después crea una cuenta local con permisos de lectura y escritura sobre `contentai_pyme` (los detalles están en `backend/README.md`).
+Comprueba la conexión real antes de usar la aplicación:
 
-### 2. Backend
-
-```sh
-cd backend
-cp .env.example .env
-# completar DB_USER, DB_PASSWORD y las demás variables locales
-set -a; . ./.env; set +a
-php -S localhost:8000 router.php
+```bash
+php artisan contentai:probar-ia
 ```
 
-Comprobar: `http://localhost:8000/api/v1/health` debe responder `{"status":"ok","database":"connected"}`.
+Si el modelo no está disponible para tu cuenta, cambia `GEMINI_MODEL` (por ejemplo, `gemini-3.8-flash`) y ejecuta `php artisan config:clear`.
 
-### 3. Frontend
+## Ejecutar
 
-En otra terminal:
-
-```sh
-cd frontend
-npm run dev
+```bash
+php artisan serve
 ```
 
-Abrir `http://localhost:5173`. El origen CORS configurado por defecto es exactamente ese.
+Abre <http://localhost:8000>.
 
-### Cuenta de demostración
+### Cuentas de demostración
 
-- Correo: `demo@contentai-pyme.local`
-- Contraseña: `Demo2026!`
+Contraseña de todas las cuentas: `Demo2026!` (solo para uso local).
 
-Son datos ficticios para uso local.
-
-## API
-
-Prefijo de negocio: `/api/v1`.
-
-| Método | Ruta | Uso |
+| Rol | Correo | Empresa |
 |---|---|---|
-| GET | `/health` | Estado del servicio y de la base |
-| GET | `/csrf` | Token CSRF de la sesión |
-| POST | `/login` / `/logout` | Inicio y cierre de sesión |
-| GET | `/session` | Usuario, empresa, catálogo y publicaciones |
-| GET / PUT | `/company` | Contexto empresarial |
-| GET / POST | `/products` | Catálogo de productos y servicios |
-| POST | `/products/{id}` | Actualización de un producto o servicio |
-| GET / POST | `/contents` | Historial y generación de publicaciones |
-| GET | `/contents/{id}` | Detalle de una publicación |
+| Administrador | admin@contentai-pyme.local | — |
+| Gestor PYME | demo@contentai-pyme.local | TecnoBarrio |
+| Gestor PYME | agro@contentai-pyme.local | AgroVerde Santa |
+| Creador de contenido | creador@contentai-pyme.local | TecnoBarrio |
+| Evaluador | evaluador@contentai-pyme.local | — |
 
-Las rutas de escritura requieren `X-CSRF-Token`. La empresa se obtiene siempre del usuario autenticado, nunca de un identificador enviado por el cliente.
+TecnoBarrio y AgroVerde Santa son **casos sintéticos** (`companies.is_synthetic = 1`): datos ficticios que no deben presentarse como observaciones reales.
+
+## Estudio experimental
+
+Los casos del estudio están en `database/experimento/casos.json` (6 casos sobre las empresas sintéticas).
+
+```bash
+php artisan contentai:experimento          # genera cada caso con las 3 estrategias (API real)
+php artisan contentai:experimento CASO-01  # solo un caso
+php artisan contentai:exportar             # CSV en storage/app/experimento/
+```
+
+El comando no repite los casos que ya están completos; si la API responde con límite de solicitudes, vuelve a ejecutarlo más tarde. Las evaluaciones las hacen personas con la cuenta de evaluador (menú «Evaluación ciega»); no se generan automáticamente.
 
 ## Pruebas
 
-```sh
-cd frontend && npm test
+```bash
+php artisan test
 ```
 
-El contrato HTTP se comprueba con peticiones a la API en ejecución: salud, CSRF, login, empresa, catálogo, generación, persistencia, aislamiento entre empresas, códigos 401/403/404/419/422 y CORS. El recorrido completo se valida en el navegador, incluyendo la recarga de la página de detalle.
+Las 36 pruebas usan SQLite en memoria y sustituyen la API de Gemini con `Http::fake()`, de modo que no consumen cuota ni necesitan clave. Cubren autenticación, roles, aislamiento entre empresas, CRUD, validaciones, generación con las tres estrategias, fallos de la API, límite de solicitudes, versiones, aprobación y evaluación.
 
-## Documentación
+## Arquitectura
 
-- [`ContentAI-PYME.md`](ContentAI-PYME.md): propósito y alcance del producto.
-- [`entregas/REPARTO_PARA_EL_GRUPO.md`](entregas/REPARTO_PARA_EL_GRUPO.md): responsabilidades y contratos.
-- [`entregas/ESPECIFICACION_UX_UI_CONTENTAI_PYME.md`](entregas/ESPECIFICACION_UX_UI_CONTENTAI_PYME.md): pantallas, estados y navegación.
-- [`BaseDatos/Diseño_BD_ContentAI.docx`](BaseDatos/Diseño_BD_ContentAI.docx): diccionario de datos.
-- [`backend/README.md`](backend/README.md): configuración detallada de MySQL y del servidor PHP.
+```
+Navegador ──HTTP──▶ routes/web.php ──▶ Middleware (auth, active, role, company, throttle)
+                                         │
+                                         ▼
+                      Controladores (app/Http/Controllers) ◀── Form Requests (validación)
+                         │                         │
+                         ▼                         ▼
+               Modelos Eloquent (app/Models)   Servicios (app/Services)
+                         │                     ├─ PromptBuilder: arma el prompt según la estrategia
+                         ▼                     ├─ ContentGenerationService: registra y orquesta
+                      MySQL                    └─ GeminiClient ──HTTPS──▶ API de Google Gemini
+                         ▲
+               Vistas Blade (resources/views)
+```
 
-## Seguridad y datos
+| Carpeta | Contenido |
+|---|---|
+| `app/Http/Controllers` | Controladores de cada módulo; `Admin/` para administración |
+| `app/Http/Requests` | Reglas de validación del lado del servidor |
+| `app/Http/Middleware` | Control por rol, cuenta activa y empresa asociada |
+| `app/Models` | 13 modelos Eloquent con sus relaciones |
+| `app/Services/Ai` | Cliente de Gemini, constructor de prompts y tipos de apoyo |
+| `database/migrations` y `database/seeders` | Esquema MySQL y datos maestros y de demostración |
+| `resources/views` | Vistas Blade; estilos en `public/css/app.css` |
+| `tests/` | Pruebas automatizadas (PHPUnit) |
+| `BaseDatos/` | Script SQL equivalente a las migraciones |
+| `prototipo-avance-1/` | Prototipo PHP/JS del primer avance (histórico) |
 
-- No se versionan credenciales: `.env` está fuera de Git.
-- Las contraseñas se almacenan con `password_hash`.
-- La sesión usa cookie `HttpOnly` y `SameSite=Lax`; toda escritura exige CSRF.
-- Los datos de demostración son ficticios y la generación está identificada como simulada.
+## Seguridad
+
+- Contraseñas con hash bcrypt; sesiones con regeneración al iniciar sesión.
+- Protección CSRF en todos los formularios (token de Laravel).
+- Consultas con Eloquent y parámetros enlazados (sin SQL concatenado).
+- Escape automático de salidas en Blade (`{{ }}`) contra XSS.
+- Autorización por rol (middleware `role` y Gates) y aislamiento por empresa: cada consulta se filtra por la empresa del usuario autenticado; un id de otra empresa responde 404.
+- Límite de 5 intentos de inicio de sesión por minuto y de 10 generaciones por minuto por usuario.
+- La clave de Gemini solo se lee de `.env` y se envía en la cabecera `x-goog-api-key`; no se guarda en la base de datos ni en el prompt registrado.
+
+## Registro para la investigación
+
+Cada llamada a la IA se guarda en `content_requests`: estrategia, instrucción del usuario, snapshot del contexto (`compiled_context_json`), prompt final, proveedor, modelo, temperatura, tiempo de respuesta, tokens, estado y error. La salida se guarda en `content_versions` (versión 1 = original de la IA) y las calificaciones en `content_evaluations`.

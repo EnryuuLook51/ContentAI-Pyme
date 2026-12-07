@@ -6,31 +6,43 @@
 *.key
 *.p12
 *.jks
+/auth.json
+.phpactor.json
+Homestead.json
+Homestead.yaml
 
 # --- Dependencias y compilación ---
+/vendor
 node_modules/
-vendor/
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
 dist/
 build/
 out/
-bin/
 coverage/
 .nyc_output/
 
 # --- Cachés y artefactos de herramientas ---
+.phpunit.result.cache
+/.phpunit.cache
+.php-cs-fixer.cache
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.phpunit.result.cache
-.php-cs-fixer.cache
 
 # --- Sistema y editores ---
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
+/.fleet
+/.nova
+/.zed
 *.log
 *.tmp
 *.swp

@@ -1,0 +1,1 @@
+<div class="output" id="out-{{ $v->id }}">@if($v->generated_title)<div class="title">{{ $v->generated_title }}</div>@endif{{ $v->content_body }}@if($v->call_to_action)<div class="cta">{{ $v->call_to_action }}</div>@endif @if($v->hashtags_or_keywords)<div class="tags">{{ $v->hashtags_or_keywords }}</div>@endif</div>
