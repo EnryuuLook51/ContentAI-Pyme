@@ -1,7 +1,11 @@
 @extends('layouts.app')
 @section('title', $user->exists ? 'Editar usuario' : 'Nuevo usuario')
 @section('content')
-<div class="page-head"><h1>{{ $user->exists ? 'Editar usuario' : 'Nuevo usuario' }}</h1></div>
+<div class="page-head"><div>
+    <a href="{{ route('admin.users.index') }}" class="back-link">← Usuarios</a>
+    <h1>{{ $user->exists ? 'Editar usuario' : 'Nuevo usuario' }}</h1>
+    <p class="muted">El rol define qué secciones ve la persona: gestor PYME, creador de contenido, evaluador o administrador.</p>
+</div></div>
 <form method="POST" action="{{ $user->exists ? route('admin.users.update', $user) : route('admin.users.store') }}" class="card" novalidate>
     @csrf @if($user->exists) @method('PUT') @endif
     <div class="grid grid-2">

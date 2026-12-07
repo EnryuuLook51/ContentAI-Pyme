@@ -9,44 +9,52 @@
 </head>
 <body>
 @php($u = auth()->user())
+@php($c = $u->currentCompany())
+@php($nav = fn ($route, $pattern, $icon, $label) => '<a href="'.route($route).'" class="nav'.(request()->routeIs($pattern) ? ' active' : '').'">'.view('partials.icon', ['name' => $icon])->render().e($label).'</a>')
 <header class="topbar">
-    <a href="{{ route('dashboard') }}" class="brand"><span class="brand-mark">AI</span> ContentAI-PYME</a>
+    <a href="{{ route('dashboard') }}" class="brand">@include('partials.logo')
+        <span class="brand-name">ContentAI<b>—</b>PYME<span class="brand-tag">Estudio de contenido comercial con IA</span></span></a>
     <div class="userbox">
-        <span>{{ $u->name }} · <span class="badge badge-blue">{{ $u->role->name }}</span>
-            @if($c = $u->currentCompany()) · {{ $c->business_name }}@if($c->is_synthetic) <span class="badge badge-amber">Datos sintéticos</span>@endif @endif
-        </span>
-        <form method="POST" action="{{ route('logout') }}" class="inline">@csrf<button class="btn btn-outline btn-sm">Cerrar sesión</button></form>
+        @if($c)
+            <span class="company-pill" title="Empresa activa"><span class="avatar">{{ mb_strtoupper(mb_substr($c->business_name, 0, 2)) }}</span>{{ $c->business_name }}</span>
+            @if($c->is_synthetic)<span class="badge badge-amber">Datos sintéticos</span>@endif
+        @endif
+        <span class="who-text">{{ $u->name }} · <span class="badge badge-blue">{{ $u->role->name }}</span></span>
+        <form method="POST" action="{{ route('logout') }}" class="inline">@csrf<button class="btn btn-outline btn-sm">@include('partials.icon', ['name' => 'logout'])Cerrar sesión</button></form>
     </div>
 </header>
 <div class="shell">
     <nav class="sidebar" aria-label="Menú principal">
-        <a href="{{ route('dashboard') }}" @class(['active' => request()->routeIs('dashboard')])>Panel</a>
+        @can('generate-content')
+            <a href="{{ route('generate.create') }}" class="cta-create">@include('partials.icon', ['name' => 'spark'])Crear publicación</a>
+        @endcan
+        {!! $nav('dashboard', 'dashboard', 'home', 'Panel') !!}
         @can('generate-content')
             <div class="group">Contenido</div>
-            <a href="{{ route('generate.create') }}" @class(['active' => request()->routeIs('generate.*')])>Generar contenido</a>
-            <a href="{{ route('contents.index') }}" @class(['active' => request()->routeIs('contents.*')])>Historial</a>
+            {!! $nav('generate.create', 'generate.*', 'spark', 'Generar contenido') !!}
+            {!! $nav('contents.index', 'contents.*', 'history', 'Historial') !!}
         @endcan
         @can('manage-profile')
             <div class="group">Mi negocio</div>
-            <a href="{{ route('company.edit') }}" @class(['active' => request()->routeIs('company.*')])>Empresa y marca</a>
-            <a href="{{ route('audiences.index') }}" @class(['active' => request()->routeIs('audiences.*')])>Públicos objetivo</a>
-            <a href="{{ route('catalog.index') }}" @class(['active' => request()->routeIs('catalog.*')])>Productos y servicios</a>
-            <a href="{{ route('campaigns.index') }}" @class(['active' => request()->routeIs('campaigns.*')])>Campañas</a>
+            {!! $nav('company.edit', 'company.*', 'store', 'Empresa y marca') !!}
+            {!! $nav('audiences.index', 'audiences.*', 'users', 'Públicos objetivo') !!}
+            {!! $nav('catalog.index', 'catalog.*', 'box', 'Productos y servicios') !!}
+            {!! $nav('campaigns.index', 'campaigns.*', 'megaphone', 'Campañas') !!}
         @endcan
         @if($u->can('evaluate-content') || $u->can('view-research'))
             <div class="group">Investigación</div>
             @can('evaluate-content')
-                <a href="{{ route('evaluations.index') }}" @class(['active' => request()->routeIs('evaluations.*')])>Evaluación ciega</a>
+                {!! $nav('evaluations.index', 'evaluations.*', 'check', 'Evaluación ciega') !!}
             @endcan
             @can('view-research')
-                <a href="{{ route('research.results') }}" @class(['active' => request()->routeIs('research.*')])>Resultados por estrategia</a>
+                {!! $nav('research.results', 'research.*', 'chart', 'Resultados por estrategia') !!}
             @endcan
         @endif
         @can('administer')
             <div class="group">Administración</div>
-            <a href="{{ route('admin.users.index') }}" @class(['active' => request()->routeIs('admin.users.*')])>Usuarios</a>
-            <a href="{{ route('admin.interactions.index') }}" @class(['active' => request()->routeIs('admin.interactions.*')])>Interacciones con IA</a>
-            <a href="{{ route('admin.audit.index') }}" @class(['active' => request()->routeIs('admin.audit.*')])>Auditoría</a>
+            {!! $nav('admin.users.index', 'admin.users.*', 'users', 'Usuarios') !!}
+            {!! $nav('admin.interactions.index', 'admin.interactions.*', 'list', 'Interacciones con IA') !!}
+            {!! $nav('admin.audit.index', 'admin.audit.*', 'shield', 'Auditoría') !!}
         @endcan
     </nav>
     <main>
@@ -60,9 +68,10 @@
         const b = e.target.closest('[data-copy]');
         if (!b) return;
         const el = document.querySelector(b.dataset.copy);
+        const label = b.innerHTML;
         try { await navigator.clipboard.writeText(el.innerText.trim()); b.textContent = 'Texto copiado'; }
         catch { b.textContent = 'Selecciona y copia manualmente'; }
-        setTimeout(() => b.textContent = 'Copiar texto', 2500);
+        setTimeout(() => b.innerHTML = label, 2500);
     });
     // Evita envíos duplicados y confirma acciones destructivas.
     document.addEventListener('submit', (e) => {

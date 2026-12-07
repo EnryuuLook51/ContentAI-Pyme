@@ -2,7 +2,8 @@
 @section('title', 'Generar contenido')
 @section('content')
 <div class="page-head">
-    <div><h1>Generar contenido</h1><p class="muted">Elige qué promocionar, revisa el contexto y solicita el contenido a la IA (Google Gemini).</p></div>
+    <div><span class="eyebrow">@include('partials.icon', ['name' => 'spark']) Estudio de contenido</span>
+        <h1>Crear publicación</h1><p class="muted">Elige qué promocionar y dónde, revisa lo que la IA sabrá de tu negocio y genera el borrador con Google Gemini.</p></div>
 </div>
 
 @if ($missing)
@@ -24,16 +25,18 @@
     @csrf
     <div class="split">
         <div class="card">
-            <h2>Qué quieres generar</h2>
+            <div class="step-title"><span class="step-num">1</span><h2>Qué vas a promocionar</h2></div>
             @include('partials.select', ['name' => 'catalog_item_id', 'label' => 'Producto o servicio', 'options' => $items->mapWithKeys(fn ($i) => [$i->id => $i->name.' ('.$i->typeLabel().')']), 'value' => $selectedItem, 'required' => true, 'placeholder' => 'Selecciona…'])
-            <div class="grid grid-2">
-                @include('partials.select', ['name' => 'target_audience_id', 'label' => 'Público objetivo', 'options' => $audiences->pluck('segment_name', 'id'), 'value' => $audiences->count() === 1 ? $audiences->first()->id : null, 'required' => true, 'placeholder' => 'Selecciona…'])
-                @include('partials.select', ['name' => 'content_type_id', 'label' => 'Tipo de contenido', 'options' => $types->pluck('name', 'id'), 'value' => $types->first()?->id, 'required' => true])
-            </div>
+            @include('partials.select', ['name' => 'target_audience_id', 'label' => 'Público objetivo', 'options' => $audiences->pluck('segment_name', 'id'), 'value' => $audiences->count() === 1 ? $audiences->first()->id : null, 'required' => true, 'placeholder' => 'Selecciona…'])
+
+            <div class="step-title" style="margin-top:8px"><span class="step-num">2</span><h2>Dónde y en qué formato</h2></div>
             <div class="grid grid-2">
                 @include('partials.select', ['name' => 'communication_channel_id', 'label' => 'Canal (opcional)', 'options' => $channels->pluck('name', 'id'), 'placeholder' => 'Sin canal específico'])
-                @include('partials.select', ['name' => 'campaign_id', 'label' => 'Campaña (opcional)', 'options' => $campaigns->pluck('name', 'id'), 'placeholder' => 'Sin campaña'])
+                @include('partials.select', ['name' => 'content_type_id', 'label' => 'Tipo de contenido', 'options' => $types->pluck('name', 'id'), 'value' => $types->first()?->id, 'required' => true])
             </div>
+            @include('partials.select', ['name' => 'campaign_id', 'label' => 'Campaña (opcional)', 'options' => $campaigns->pluck('name', 'id'), 'placeholder' => 'Sin campaña'])
+
+            <div class="step-title" style="margin-top:8px"><span class="step-num">3</span><h2>Qué quieres lograr</h2></div>
             @include('partials.field', ['name' => 'user_instruction', 'label' => 'Objetivo o instrucción', 'type' => 'textarea', 'rows' => 3, 'required' => true, 'placeholder' => 'Ej. Conseguir consultas sobre el servicio de mantenimiento antes de fin de año', 'hint' => 'Entre 10 y 1000 caracteres.'])
 
             <fieldset>
@@ -49,23 +52,23 @@
             </fieldset>
 
             <div class="actions">
-                <button type="submit" class="btn" data-loading="Generando con IA… (puede tardar unos segundos)">Generar contenido</button>
+                <button type="submit" class="btn btn-lg" data-loading="Generando con IA… (puede tardar unos segundos)">@include('partials.icon', ['name' => 'spark'])Generar contenido</button>
                 <a href="{{ route('contents.index') }}" class="btn btn-outline">Ver historial</a>
             </div>
         </div>
 
         <aside class="card" aria-live="polite">
-            <h2>Resumen del contexto</h2>
-            <p class="faint">Datos de tu empresa que se enviarán con la estrategia contextualizada.</p>
-            <ul class="context-list" id="ctx">
-                <li><span>Empresa</span>{{ $company->business_name }} · {{ $company->economic_sector }}</li>
-                <li><span>Tono</span>{{ $company->brandIdentity?->communication_tone }}</li>
-                <li><span>Restricciones de marca</span>{{ $company->brandIdentity?->restricted_terms ?: 'Ninguna registrada' }}</li>
-                <li><span>Producto o servicio</span><b id="ctx-item">—</b></li>
-                <li><span>Beneficios</span><b id="ctx-benefits">—</b></li>
-                <li><span>Público</span><b id="ctx-audience">—</b></li>
-                <li><span>Regla fija</span>No se inventarán precios, descuentos ni garantías.</li>
-            </ul>
+            <h2>Lo que la IA sabrá de tu negocio</h2>
+            <p class="faint">Resumen del contexto que se envía con la estrategia contextualizada.</p>
+            <div class="chips" id="ctx">
+                <div class="chip chip-brand"><span>Empresa</span><b>{{ $company->business_name }} · {{ $company->economic_sector }}</b></div>
+                <div class="chip chip-brand"><span>Tono de marca</span><b>{{ $company->brandIdentity?->communication_tone ?: '—' }}</b></div>
+                <div class="chip"><span>Producto o servicio</span><b id="ctx-item">—</b></div>
+                <div class="chip"><span>Beneficios</span><b id="ctx-benefits">—</b></div>
+                <div class="chip"><span>Público</span><b id="ctx-audience">—</b></div>
+                <div class="chip"><span>Restricciones de marca</span><b>{{ $company->brandIdentity?->restricted_terms ?: 'Ninguna registrada' }}</b></div>
+                <div class="chip chip-rule"><span>Regla fija</span><b>No se inventarán precios, descuentos ni garantías.</b></div>
+            </div>
             @can('manage-profile')
                 <div class="actions" style="margin-top:12px">
                     <a href="{{ route('company.edit') }}" class="btn btn-outline btn-sm">Editar negocio</a>

@@ -7,6 +7,14 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
-<div class="auth-wrap"><div class="auth-card">@yield('content')</div></div>
+@hasSection('aside')
+    <div class="auth-split">
+        <aside class="auth-aside">@yield('aside')</aside>
+        <main class="auth-main"><div class="auth-card">@yield('content')</div></main>
+    </div>
+@else
+    <div class="auth-wrap"><div class="auth-card">@yield('content')</div></div>
+@endif
+@stack('scripts')
 </body>
 </html>

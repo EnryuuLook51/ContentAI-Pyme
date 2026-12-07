@@ -3,14 +3,16 @@
 @section('content')
 <div class="page-head">
     <div>
+        <span class="eyebrow">@include('partials.icon', ['name' => 'store']) Mi negocio</span>
         <h1>Empresa y marca</h1>
-        <p class="muted">Este contexto se usa para generar contenido con la estrategia contextualizada.</p>
+        <p class="muted">Lo que escribas aquí es lo que la IA sabrá de tu negocio al crear publicaciones con la estrategia contextualizada.</p>
     </div>
 </div>
 <form method="POST" action="{{ route('company.update') }}" novalidate>
     @csrf @method('PUT')
-    <div class="card">
-        <h2>Datos de la empresa</h2>
+    <div class="card form-section">
+        <div class="section-title"><span class="section-ico">@include('partials.icon', ['name' => 'store'])</span><h2>Datos de la empresa</h2></div>
+        <p class="section-desc">Quién eres, a qué te dedicas y qué te diferencia.</p>
         @if($company->is_synthetic)<div class="alert alert-info">Esta empresa está registrada como <strong>caso sintético</strong> (datos ficticios para pruebas).</div>@endif
         <div class="grid grid-2">
             @include('partials.field', ['name' => 'company.business_name', 'label' => 'Nombre comercial', 'value' => $company->business_name, 'required' => true])
@@ -24,8 +26,9 @@
             @include('partials.field', ['name' => 'company.website_url', 'label' => 'Sitio web (opcional)', 'type' => 'url', 'value' => $company->website_url, 'placeholder' => 'https://'])
         </div>
     </div>
-    <div class="card">
-        <h2>Identidad de marca</h2>
+    <div class="card form-section">
+        <div class="section-title"><span class="section-ico">@include('partials.icon', ['name' => 'megaphone'])</span><h2>Identidad de marca</h2></div>
+        <p class="section-desc">Cómo suena tu marca y qué nunca debe decir. La IA respeta estas reglas en cada publicación.</p>
         <div class="grid grid-2">
             @include('partials.field', ['name' => 'brand.communication_tone', 'label' => 'Tono de comunicación', 'value' => $brand?->communication_tone, 'required' => true, 'placeholder' => 'Cercano y profesional'])
             @include('partials.field', ['name' => 'brand.writing_style', 'label' => 'Estilo de redacción', 'value' => $brand?->writing_style, 'required' => true, 'placeholder' => 'Claro, orientado a beneficios'])
@@ -37,7 +40,8 @@
         </div>
         @include('partials.field', ['name' => 'brand.default_cta_style', 'label' => 'Estilo habitual de llamado a la acción', 'value' => $brand?->default_cta_style, 'placeholder' => 'Escríbenos por WhatsApp'])
     </div>
-    <div class="actions">
+    <div class="actions save-bar">
+        <span class="muted save-bar-note">Los cambios se aplican a las próximas publicaciones.</span>
         <button type="submit" class="btn" data-loading="Guardando…">Guardar cambios</button>
         <button type="submit" name="next" value="audiences" class="btn btn-outline">Guardar y continuar con públicos</button>
     </div>

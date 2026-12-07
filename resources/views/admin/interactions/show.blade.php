@@ -1,7 +1,12 @@
 @extends('layouts.app')
 @section('title', 'Interacción #'.$req->id)
 @section('content')
-<div class="page-head"><h1>Interacción #{{ $req->id }}</h1><a href="{{ route('admin.interactions.index') }}" class="btn btn-outline">Volver</a></div>
+<div class="page-head"><div>
+    <a href="{{ route('admin.interactions.index') }}" class="back-link">← Interacciones con la IA</a>
+    <h1>Interacción #{{ $req->id }}</h1>
+    <div class="actions" style="margin-top:6px">@include('partials.channel', ['channel' => $req->communicationChannel]) @include('partials.strategy', ['key' => $req->prompt_strategy])
+        <span @class(['badge', 'badge-green' => $req->status === 'completed', 'badge-red' => $req->status === 'failed', 'badge-amber' => $req->status === 'pending'])>{{ $req->statusLabel() }}</span></div>
+</div></div>
 <div class="grid grid-2">
     <div class="card">
         <h2>Configuración y resultado</h2>
@@ -9,7 +14,7 @@
             <dt>Empresa</dt><dd>{{ $req->company->business_name }}</dd>
             <dt>Usuario</dt><dd>{{ $req->user->name }}</dd>
             <dt>Tipo</dt><dd>{{ $req->contentType->name }}</dd>
-            <dt>Estrategia</dt><dd>{{ $req->strategyLabel() }}</dd>
+            <dt>Estrategia</dt><dd>@include('partials.strategy', ['key' => $req->prompt_strategy])</dd>
             <dt>Caso</dt><dd>{{ $req->experiment_case_code ?? '—' }}</dd>
             <dt>Proveedor / modelo</dt><dd>{{ $req->llm_provider }} / {{ $req->llm_model }}</dd>
             <dt>Temperatura</dt><dd>{{ $req->temperature }}</dd>
@@ -23,11 +28,11 @@
     <div class="card">
         <h2>Salidas registradas</h2>
         @forelse ($req->versions as $v)
-            <p class="faint">v{{ $v->version_number }} · {{ $v->originLabel() }} · {{ $v->reviewLabel() }}</p>
+            <div class="versions"><div class="meta"><strong>v{{ $v->version_number }}</strong> <span class="badge">{{ $v->originLabel() }}</span> <span class="badge badge-blue">{{ $v->reviewLabel() }}</span></div></div>
             @include('contents._output', ['v' => $v])
-            <br>
+            @unless($loop->last)<hr style="border:0;border-top:1px solid var(--border);margin:18px 0">@endunless
         @empty
-            <p class="empty">Sin salidas.</p>
+            <div class="empty"><p>Sin salidas: la llamada no devolvió contenido.</p></div>
         @endforelse
     </div>
 </div>

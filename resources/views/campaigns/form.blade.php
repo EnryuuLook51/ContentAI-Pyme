@@ -1,7 +1,11 @@
 @extends('layouts.app')
 @section('title', $campaign->exists ? 'Editar campaña' : 'Nueva campaña')
 @section('content')
-<div class="page-head"><h1>{{ $campaign->exists ? 'Editar campaña' : 'Nueva campaña' }}</h1></div>
+<div class="page-head"><div>
+    <a href="{{ route('campaigns.index') }}" class="back-link">← Campañas</a>
+    <h1>{{ $campaign->exists ? 'Editar campaña' : 'Nueva campaña' }}</h1>
+    <p class="muted">Agrupa publicaciones bajo un objetivo y un mensaje clave; podrás elegirla al crear una publicación.</p>
+</div></div>
 <form method="POST" action="{{ $campaign->exists ? route('campaigns.update', $campaign) : route('campaigns.store') }}" class="card" novalidate>
     @csrf @if($campaign->exists) @method('PUT') @endif
     <div class="grid grid-2">

@@ -4,8 +4,10 @@
 @php($last = $req->versions->last())
 <div class="page-head">
     <div>
+        <span class="eyebrow"><a href="{{ route('contents.index') }}">Historial</a> / Detalle</span>
         <h1>{{ $req->status === 'failed' ? 'La generación falló' : 'Resultado de generación' }}</h1>
         <p class="muted">{{ $req->contentType->name }} · {{ $req->catalogItem?->name ?? 'Producto eliminado' }} · {{ $req->created_at->format('d/m/Y H:i') }}</p>
+        <div class="actions">@include('partials.channel', ['channel' => $req->communicationChannel]) @include('partials.strategy', ['key' => $req->prompt_strategy])</div>
     </div>
     <div class="actions">
         <a href="{{ route('contents.index') }}" class="btn btn-outline">Volver al historial</a>
@@ -26,10 +28,10 @@
         @elseif ($req->status === 'pending')
             <div class="alert alert-warning">La solicitud está pendiente: no se recibió la respuesta del proveedor. Puedes reintentarla.</div>
         @else
-            <div class="alert alert-info">Contenido generado por IA y guardado en tu historial. Revisa el texto antes de utilizarlo: la IA puede cometer errores.</div>
+            <div class="alert alert-success">@include('partials.icon', ['name' => 'check']) <strong>Publicación generada y guardada en tu historial.</strong> Revisa el texto antes de utilizarlo: la IA puede cometer errores.</div>
 
             <div class="card">
-                <div class="page-head" style="margin-bottom:10px">
+                <div class="card-head">
                     <h2>Versión vigente (v{{ $last->version_number }})</h2>
                     <div class="actions">
                         <span class="badge">{{ $last->originLabel() }}</span>
@@ -37,13 +39,13 @@
                     </div>
                 </div>
                 @include('contents._output', ['v' => $last])
-                <div class="actions" style="margin-top:12px">
-                    <button type="button" class="btn" data-copy="#out-{{ $last->id }}">Copiar texto</button>
+                <div class="actions" style="margin-top:16px">
+                    <button type="button" class="btn" data-copy="#out-{{ $last->id }}">@include('partials.icon', ['name' => 'copy'])Copiar texto</button>
                     @can('review-content')
-                        <form method="POST" action="{{ route('versions.approve', $last) }}" class="inline">@csrf<button class="btn btn-success">Aprobar</button></form>
+                        <form method="POST" action="{{ route('versions.approve', $last) }}" class="inline">@csrf<button class="btn btn-success">@include('partials.icon', ['name' => 'check'])Aprobar</button></form>
                         <form method="POST" action="{{ route('versions.discard', $last) }}" class="inline" data-confirm="¿Descartar esta versión? Se conservará en el historial.">@csrf<button class="btn btn-danger">Descartar</button></form>
                     @endcan
-                    <form method="POST" action="{{ route('contents.regenerate', $req) }}" class="inline">@csrf<button class="btn btn-outline" data-loading="Generando…">Regenerar</button></form>
+                    <form method="POST" action="{{ route('contents.regenerate', $req) }}" class="inline">@csrf<button class="btn btn-outline" data-loading="Generando…">@include('partials.icon', ['name' => 'refresh'])Regenerar</button></form>
                 </div>
             </div>
 
@@ -88,7 +90,7 @@
         <div class="card">
             <h2>Datos de la solicitud</h2>
             <dl class="kv">
-                <dt>Estrategia</dt><dd>{{ $req->strategyLabel() }}</dd>
+                <dt>Estrategia</dt><dd>@include('partials.strategy', ['key' => $req->prompt_strategy])</dd>
                 <dt>Estado</dt><dd>{{ $req->statusLabel() }}</dd>
                 <dt>Público</dt><dd>{{ $req->targetAudience?->segment_name ?? '—' }}</dd>
                 <dt>Canal</dt><dd>{{ $req->communicationChannel?->name ?? '—' }}</dd>
@@ -113,7 +115,7 @@
                 <h2>Mismo caso, otras estrategias</h2>
                 <ul class="context-list">
                     @foreach ($siblings as $s)
-                        <li><a href="{{ route('contents.show', $s) }}">{{ $s->strategyLabel() }}</a> <span>{{ $s->statusLabel() }}</span></li>
+                        <li><a href="{{ route('contents.show', $s) }}" style="text-decoration:none">@include('partials.strategy', ['key' => $s->prompt_strategy])</a> <span style="margin-top:4px">{{ $s->statusLabel() }}</span></li>
                     @endforeach
                 </ul>
             </div>

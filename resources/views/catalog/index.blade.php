@@ -2,8 +2,9 @@
 @section('title', 'Productos y servicios')
 @section('content')
 <div class="page-head">
-    <div><h1>Productos y servicios</h1><p class="muted">Lo que tu negocio puede promocionar.</p></div>
-    <a href="{{ route('catalog.create') }}" class="btn">Añadir producto o servicio</a>
+    <div><span class="eyebrow">@include('partials.icon', ['name' => 'box']) Mi negocio</span>
+        <h1>Productos y servicios</h1><p class="muted">Lo que tu negocio puede promocionar. Desde aquí puedes crear una publicación para cada uno.</p></div>
+    <a href="{{ route('catalog.create') }}" class="btn">+ Añadir producto o servicio</a>
 </div>
 <div class="card">
     <div class="actions" style="margin-bottom:12px">
@@ -20,12 +21,12 @@
             @foreach ($items as $i)
                 <tr>
                     <td><strong>{{ $i->name }}</strong><div class="faint">{{ \Illuminate\Support\Str::limit($i->description, 90) }}</div></td>
-                    <td>{{ $i->typeLabel() }}</td>
+                    <td><span @class(['badge', 'badge-violet' => $i->item_type === 'service', 'badge-blue' => $i->item_type !== 'service'])>{{ $i->typeLabel() }}</span></td>
                     <td>{{ $i->targetAudience?->segment_name ?? '—' }}</td>
                     <td class="num">{{ $i->content_requests_count }}</td>
                     <td>@if($i->is_active)<span class="badge badge-green">Activo</span>@else<span class="badge">Inactivo</span>@endif</td>
                     <td class="actions">
-                        @if($i->is_active)<a href="{{ route('generate.create', ['producto' => $i->id]) }}" class="btn btn-sm">Generar</a>@endif
+                        @if($i->is_active)<a href="{{ route('generate.create', ['producto' => $i->id]) }}" class="btn btn-sm" title="Crear publicación para «{{ $i->name }}»">@include('partials.icon', ['name' => 'spark']) Crear post</a>@endif
                         <a href="{{ route('catalog.edit', $i) }}" class="btn btn-outline btn-sm">Editar</a>
                         <form method="POST" action="{{ route('catalog.destroy', $i) }}" class="inline" data-confirm="¿Eliminar «{{ $i->name }}»? Si ya tiene contenidos generados, solo se desactivará.">
                             @csrf @method('DELETE')<button class="btn btn-danger btn-sm">Eliminar</button>

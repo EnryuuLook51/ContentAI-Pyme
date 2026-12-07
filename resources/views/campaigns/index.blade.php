@@ -2,8 +2,9 @@
 @section('title', 'Campañas')
 @section('content')
 <div class="page-head">
-    <div><h1>Campañas</h1><p class="muted">Campañas comerciales que puedes asociar al contenido generado.</p></div>
-    <a href="{{ route('campaigns.create') }}" class="btn">Nueva campaña</a>
+    <div><span class="eyebrow">@include('partials.icon', ['name' => 'megaphone']) Mi negocio</span>
+        <h1>Campañas</h1><p class="muted">Campañas comerciales que puedes asociar al contenido generado: la IA tendrá en cuenta su objetivo y vigencia.</p></div>
+    <a href="{{ route('campaigns.create') }}" class="btn">+ Nueva campaña</a>
 </div>
 <div class="card">
     @if ($campaigns->isEmpty())
@@ -16,8 +17,8 @@
                 <tr>
                     <td><strong>{{ $c->name }}</strong><div class="faint">{{ $c->objective }}</div></td>
                     <td>{{ $c->targetAudience?->segment_name ?? '—' }}</td>
-                    <td>{{ $c->communicationChannel?->name ?? '—' }}</td>
-                    <td>{{ $c->start_date?->format('d/m/Y') ?? '—' }} – {{ $c->end_date?->format('d/m/Y') ?? '—' }}</td>
+                    <td>@include('partials.channel', ['channel' => $c->communicationChannel])</td>
+                    <td class="nowrap">{{ $c->start_date?->format('d/m/Y') ?? '—' }}<span class="cell-sub">hasta {{ $c->end_date?->format('d/m/Y') ?? '—' }}</span></td>
                     <td><span @class(['badge', 'badge-green' => $c->status === 'active', 'badge-amber' => $c->status === 'draft'])>{{ $c->statusLabel() }}</span></td>
                     <td class="actions">
                         <a href="{{ route('campaigns.edit', $c) }}" class="btn btn-outline btn-sm">Editar</a>

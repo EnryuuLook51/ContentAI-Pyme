@@ -31,13 +31,14 @@ class EvaluationController extends Controller
     {
         $user = auth()->user();
         // Orden mezclado pero estable (por hash del id) para que las salidas de un mismo caso no aparezcan agrupadas por estrategia.
-        $pending = self::pendingQuery($user)->with('contentRequest.company', 'contentRequest.contentType', 'contentRequest.catalogItem')
+        $pending = self::pendingQuery($user)->with('contentRequest.company', 'contentRequest.contentType', 'contentRequest.catalogItem', 'contentRequest.communicationChannel')
             ->get()->sortBy(fn ($v) => crc32('cai'.$v->id))->values();
 
         $done = ContentEvaluation::with('contentVersion.contentRequest.contentType')
             ->where('evaluator_user_id', $user->id)->latest()->limit(20)->get();
+        $doneTotal = ContentEvaluation::where('evaluator_user_id', $user->id)->count();
 
-        return view('evaluations.index', compact('pending', 'done'));
+        return view('evaluations.index', compact('pending', 'done', 'doneTotal'));
     }
 
     public function create(ContentVersion $version): View|RedirectResponse

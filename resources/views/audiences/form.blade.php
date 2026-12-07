@@ -1,7 +1,11 @@
 @extends('layouts.app')
 @section('title', $audience->exists ? 'Editar público' : 'Nuevo público')
 @section('content')
-<div class="page-head"><h1>{{ $audience->exists ? 'Editar público objetivo' : 'Nuevo público objetivo' }}</h1></div>
+<div class="page-head"><div>
+    <a href="{{ route('audiences.index') }}" class="back-link">← Públicos objetivo</a>
+    <h1>{{ $audience->exists ? 'Editar público objetivo' : 'Nuevo público objetivo' }}</h1>
+    <p class="muted">Describe a quién le hablas: cuanto más concreto, más preciso será el contenido que genere la IA.</p>
+</div></div>
 <form method="POST" action="{{ $audience->exists ? route('audiences.update', $audience) : route('audiences.store') }}" class="card" novalidate>
     @csrf @if($audience->exists) @method('PUT') @endif
     <div class="grid grid-2">

@@ -2,8 +2,9 @@
 @section('title', 'Públicos objetivo')
 @section('content')
 <div class="page-head">
-    <div><h1>Públicos objetivo</h1><p class="muted">Segmentos de clientes a los que se dirige tu negocio.</p></div>
-    <a href="{{ route('audiences.create') }}" class="btn">Añadir público</a>
+    <div><span class="eyebrow">@include('partials.icon', ['name' => 'users']) Mi negocio</span>
+        <h1>Públicos objetivo</h1><p class="muted">Segmentos de clientes a los que se dirige tu negocio. La IA usa su perfil y necesidades para ajustar el mensaje.</p></div>
+    <a href="{{ route('audiences.create') }}" class="btn">+ Añadir público</a>
 </div>
 <div class="card">
     @if ($audiences->isEmpty())
