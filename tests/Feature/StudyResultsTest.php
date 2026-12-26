@@ -55,4 +55,26 @@ class StudyResultsTest extends TestCase
         $this->actingAs($manager)->post(route('generate.store'), $this->generationPayload($audience, $item, ['experiment_case_code' => 'caso-01']))
             ->assertSessionHasErrors('experiment_case_code');
     }
+
+    public function test_carga_las_notas_solo_sobre_el_texto_evaluado_y_una_sola_vez(): void
+    {
+        // Notas ficticias, solo para esta prueba.
+        $file = tempnam(sys_get_temp_dir(), 'notas');
+        file_put_contents($file, "experiment_case_code,prompt_strategy,evaluador,brand_alignment_score,audience_relevance_score,commercial_clarity_score,cta_effectiveness_score,requires_manual_correction,perceived_utility\n"
+            ."CASO-01,baseline_generic,1,2,3,4,5,1,useful\nCASO-02,baseline_generic,1,1,1,1,1,0,not_useful\n");
+        config(['app.study_evaluations_file' => '']);
+        $this->seed(DatabaseSeeder::class);
+        // El CASO-02 se generó otra vez: su nota ya no corresponde al texto.
+        ContentVersion::whereHas('contentRequest', fn ($q) => $q->where('experiment_case_code', 'CASO-02'))->update(['content_body' => 'otro texto']);
+
+        config(['app.study_evaluations_file' => $file]);
+        $this->seed(DatabaseSeeder::class);
+        $this->seed(DatabaseSeeder::class);
+        unlink($file);
+
+        $row = app(StudyResults::class)->summary()['rows']['baseline_generic'];
+        $this->assertSame(1, $row['evaluations']);
+        $this->assertSame(3.5, $row['overall']);
+        $this->assertFalse(User::where('email', 'evaluador1@estudio.local')->first()->is_active);
+    }
 }

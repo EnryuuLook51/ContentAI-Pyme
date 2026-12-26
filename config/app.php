@@ -130,4 +130,7 @@ return [
     'demo_password' => env('DEMO_PASSWORD'),
     'public_deployment' => env('APP_ENV', 'production') === 'production' || env('RAILWAY_ENVIRONMENT_NAME') !== null,
 
+    // Notas de los evaluadores del estudio que carga StudySeeder, si el archivo existe.
+    'study_evaluations_file' => database_path('experimento/evaluaciones.csv'),
+
 ];

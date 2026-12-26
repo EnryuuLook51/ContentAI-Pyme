@@ -132,7 +132,7 @@ El comando no repite los casos que ya están completos con la versión actual de
 php artisan test
 ```
 
-Las 54 pruebas usan SQLite en memoria y sustituyen la API de Gemini con `Http::fake()`, de modo que no consumen cuota ni necesitan clave. Cubren autenticación, roles, aislamiento entre empresas, CRUD, validaciones, generación con las tres estrategias, fallos de la API, límite de solicitudes, versiones, aprobación, evaluación, API REST, cuentas de demostración y resultados del estudio.
+Las 55 pruebas usan SQLite en memoria y sustituyen la API de Gemini con `Http::fake()`, de modo que no consumen cuota ni necesitan clave. Cubren autenticación, roles, aislamiento entre empresas, CRUD, validaciones, generación con las tres estrategias, fallos de la API, límite de solicitudes, versiones, aprobación, evaluación, API REST, cuentas de demostración y resultados del estudio.
 
 ## Arquitectura
 
