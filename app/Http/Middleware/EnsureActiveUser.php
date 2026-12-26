@@ -13,6 +13,8 @@ class EnsureActiveUser
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->user() && ! $request->user()->is_active) {
+            abort_if($request->is('api/*'), 403, 'Tu cuenta está desactivada. Comunícate con el administrador.');
+
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();

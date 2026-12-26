@@ -123,4 +123,11 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+     * Cuentas de demostración (DemoSeeder). DEMO_PASSWORD define su contraseña inicial.
+     * En un despliegue accesible por Internet no se usa la contraseña pública del README.
+     */
+    'demo_password' => env('DEMO_PASSWORD'),
+    'public_deployment' => env('APP_ENV', 'production') === 'production' || env('RAILWAY_ENVIRONMENT_NAME') !== null,
+
 ];

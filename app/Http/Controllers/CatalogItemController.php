@@ -64,18 +64,10 @@ class CatalogItemController extends Controller
     {
         $this->ensureOwned($item);
 
-        // Regla de negocio: si el registro ya se usó para generar contenido, no se elimina
-        // (se perdería la trazabilidad del experimento); se desactiva.
-        if ($item->contentRequests()->exists()) {
-            $item->update(['is_active' => false]);
-            $audit->record('DEACTIVATE_CATALOG_ITEM', $item);
-
+        if (! $item->deleteOrDeactivate($audit)) {
             return redirect()->route('catalog.index')
                 ->with('warning', 'Este registro tiene contenidos generados, así que se desactivó en lugar de eliminarse.');
         }
-
-        $audit->record('DELETE_CATALOG_ITEM', $item, details: ['name' => $item->name]);
-        $item->delete();
 
         return redirect()->route('catalog.index')->with('success', 'Producto o servicio eliminado.');
     }

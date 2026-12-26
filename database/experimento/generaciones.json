@@ -1,0 +1,1743 @@
+{
+    "descripcion": "Llamadas reales a la API de Gemini del estudio (prompts-v2, 12 casos por 3 estrategias): 36 completadas y 4 fallidas que se repitieron. Salidas sin editar.",
+    "generaciones": [
+        {
+            "experiment_case_code": "CASO-01",
+            "prompt_strategy": "baseline_generic",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Conseguir consultas sobre el servicio de mantenimiento antes de fin de año",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Publicaciones para redes sociales",
+                "catalog_item": {
+                    "name": "Mantenimiento preventivo de computadoras"
+                },
+                "instruction": "Conseguir consultas sobre el servicio de mantenimiento antes de fin de año"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe publicaciones para redes sociales para promocionar «Mantenimiento preventivo de computadoras». Conseguir consultas sobre el servicio de mantenimiento antes de fin de año.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 870,
+            "prompt_tokens": 116,
+            "completion_tokens": 137,
+            "created_at": "2026-12-25T21:46:17-05:00",
+            "updated_at": "2026-12-25T21:46:18-05:00",
+            "output": {
+                "generated_title": "¿Tu computadora está lenta? ¡Evita fallas antes de que termine el año!",
+                "content_body": "Un buen mantenimiento preventivo alarga la vida de tu equipo, mejora su velocidad y evita sorpresas desagradables justo cuando más lo necesitas. Asegura el rendimiento óptimo de tu computadora este fin de año.",
+                "call_to_action": "Escríbenos hoy mismo y agenda tu consulta gratuita para el servicio de mantenimiento.",
+                "hashtags_or_keywords": "#MantenimientoPreventivo #ReparacionDeComputadoras #Tecnologia #FinDeAno #SoporteTecnico"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-01",
+            "prompt_strategy": "structured_template",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Conseguir consultas sobre el servicio de mantenimiento antes de fin de año",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Publicaciones para redes sociales",
+                    "expected_structure": "Título/Gancho + Cuerpo persuasivo + Llamado a la acción + Hashtags"
+                },
+                "channel": {
+                    "name": "Facebook Comercial",
+                    "max_length_chars": 1500,
+                    "formatting_guidelines": "Tono conversacional y cercano, enfoque en beneficios prácticos, enlace o contacto directo por mensaje."
+                },
+                "catalog_item": {
+                    "name": "Mantenimiento preventivo de computadoras"
+                },
+                "tone": "Profesional y cercano",
+                "instruction": "Conseguir consultas sobre el servicio de mantenimiento antes de fin de año"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Publicaciones para redes sociales\n- Descripción: Piezas dinámicas para redes sociales adaptadas al canal y público objetivo.\n- Estructura esperada: Título/Gancho + Cuerpo persuasivo + Llamado a la acción + Hashtags\n- Objetivo o instrucción del usuario: Conseguir consultas sobre el servicio de mantenimiento antes de fin de año\n\n## Canal de publicación\n- Canal: Facebook Comercial\n- Longitud máxima sugerida: 1500 caracteres\n- Reglas de formato: Tono conversacional y cercano, enfoque en beneficios prácticos, enlace o contacto directo por mensaje.\n\n## Producto o servicio\n- Nombre: Mantenimiento preventivo de computadoras\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono: Profesional y cercano",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1180,
+            "prompt_tokens": 364,
+            "completion_tokens": 199,
+            "created_at": "2026-12-25T21:46:22-05:00",
+            "updated_at": "2026-12-25T21:46:24-05:00",
+            "output": {
+                "generated_title": "¡Evita sorpresas y deja tu computadora lista para cerrar el año con fuerza!",
+                "content_body": "¿Tu computadora está más lenta de lo normal o hace ruidos extraños justo cuando más la necesitas? No esperes a que falle en el peor momento. Con nuestro servicio de mantenimiento preventivo, tu equipo funcionará rápido, seguro y sin interrupciones para que puedas terminar todas tus pendientes y empezar el próximo año con tranquilidad. Nos encargamos de una limpieza profunda, optimización del sistema y revisión completa para alargar la vida útil de tus herramientas de trabajo.",
+                "call_to_action": "Escríbenos un mensaje directo ahora mismo para agendar tu mantenimiento preventivo y asegurar tu espacio antes de que termine el año.",
+                "hashtags_or_keywords": "#MantenimientoDePC #SoporteTécnico #EmprendedoresPeruanos #Productividad #TecnologíaPerú"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-01",
+            "prompt_strategy": "contextualized_pyme",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Conseguir consultas sobre el servicio de mantenimiento antes de fin de año",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Publicaciones para redes sociales",
+                    "expected_structure": "Título/Gancho + Cuerpo persuasivo + Llamado a la acción + Hashtags"
+                },
+                "channel": {
+                    "name": "Facebook Comercial",
+                    "max_length_chars": 1500,
+                    "formatting_guidelines": "Tono conversacional y cercano, enfoque en beneficios prácticos, enlace o contacto directo por mensaje."
+                },
+                "company": {
+                    "Nombre": "TecnoBarrio",
+                    "Actividad económica": "Mantenimiento de computadoras",
+                    "Descripción del negocio": "Negocio de soporte técnico que ofrece mantenimiento preventivo y correctivo de computadoras a pequeños comercios y hogares de la zona.",
+                    "Propuesta de valor": "Atención en el mismo día, visita al local del cliente y explicación clara del trabajo realizado.",
+                    "Ubicación": "Chimbote, Áncash"
+                },
+                "brand": {
+                    "Tono de comunicación": "Cercano y profesional",
+                    "Estilo de redacción": "Claro y educativo, orientado a beneficios",
+                    "Términos o promesas prohibidas": "No prometer que el equipo nunca fallará; no ofrecer garantías ni descuentos",
+                    "Valores de marca": "Confianza, puntualidad y transparencia",
+                    "Términos clave a priorizar": "mantenimiento preventivo, tu equipo al día",
+                    "Estilo habitual de llamado a la acción": "Escríbenos por WhatsApp"
+                },
+                "audience": {
+                    "Segmento": "Pequeños negocios de la zona",
+                    "Tipo de cliente": "B2B",
+                    "Perfil": "Bodegas, librerías y cabinas de Chimbote con 1 a 5 computadoras",
+                    "Necesidades y problemas": "Fallas por acumulación de polvo, equipos lentos y ventas perdidas cuando la computadora se detiene",
+                    "Motivaciones de compra": "Rapidez de atención y precio accesible"
+                },
+                "catalog_item": {
+                    "Tipo": "Servicio",
+                    "Nombre": "Mantenimiento preventivo de computadoras",
+                    "Categoría": "Mantenimiento",
+                    "Descripción": "Limpieza interna y revisión básica del equipo en el local del cliente.",
+                    "Características o alcance": "Limpieza de polvo, cambio de pasta térmica, revisión de ventiladores y del disco.",
+                    "Beneficios": "Ayuda a prevenir fallas por acumulación de polvo.",
+                    "Afirmaciones que deben evitarse": "No garantizar que el equipo no volverá a fallar"
+                },
+                "campaign": [],
+                "instruction": "Conseguir consultas sobre el servicio de mantenimiento antes de fin de año"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Usa únicamente los datos del contexto proporcionado; si un dato no figura, no lo supongas.\n- Respeta el tono y el estilo de la marca, y nunca uses los términos o promesas prohibidas.\n- Menciona el precio solo si aparece como «Precio referencial».\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Publicaciones para redes sociales\n- Descripción: Piezas dinámicas para redes sociales adaptadas al canal y público objetivo.\n- Estructura esperada: Título/Gancho + Cuerpo persuasivo + Llamado a la acción + Hashtags\n- Objetivo o instrucción del usuario: Conseguir consultas sobre el servicio de mantenimiento antes de fin de año\n\n## Canal de publicación\n- Canal: Facebook Comercial\n- Longitud máxima sugerida: 1500 caracteres\n- Reglas de formato: Tono conversacional y cercano, enfoque en beneficios prácticos, enlace o contacto directo por mensaje.\n\n## Empresa\n- Nombre: TecnoBarrio\n- Actividad económica: Mantenimiento de computadoras\n- Descripción del negocio: Negocio de soporte técnico que ofrece mantenimiento preventivo y correctivo de computadoras a pequeños comercios y hogares de la zona.\n- Propuesta de valor: Atención en el mismo día, visita al local del cliente y explicación clara del trabajo realizado.\n- Ubicación: Chimbote, Áncash\n\n## Identidad de marca\n- Valores de marca: Confianza, puntualidad y transparencia\n- Términos clave a priorizar: mantenimiento preventivo, tu equipo al día\n- Estilo habitual de llamado a la acción: Escríbenos por WhatsApp\n\n## Público objetivo\n- Segmento: Pequeños negocios de la zona\n- Tipo de cliente: B2B\n- Perfil: Bodegas, librerías y cabinas de Chimbote con 1 a 5 computadoras\n- Necesidades y problemas: Fallas por acumulación de polvo, equipos lentos y ventas perdidas cuando la computadora se detiene\n- Motivaciones de compra: Rapidez de atención y precio accesible\n\n## Producto o servicio\n- Tipo: Servicio\n- Nombre: Mantenimiento preventivo de computadoras\n- Categoría: Mantenimiento\n- Descripción: Limpieza interna y revisión básica del equipo en el local del cliente.\n- Características o alcance: Limpieza de polvo, cambio de pasta térmica, revisión de ventiladores y del disco.\n- Beneficios: Ayuda a prevenir fallas por acumulación de polvo.\n- Afirmaciones que deben evitarse: No garantizar que el equipo no volverá a fallar\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono de comunicación: Cercano y profesional\n- Estilo de redacción: Claro y educativo, orientado a beneficios\n- Términos o promesas prohibidas: No prometer que el equipo nunca fallará; no ofrecer garantías ni descuentos",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1215,
+            "prompt_tokens": 803,
+            "completion_tokens": 214,
+            "created_at": "2026-12-25T21:46:28-05:00",
+            "updated_at": "2026-12-25T21:46:29-05:00",
+            "output": {
+                "generated_title": "Mantén tu negocio en marcha este fin de año",
+                "content_body": "¿Tus computadoras están más lentas de lo normal o notas que se acumula polvo? Para los pequeños negocios de Chimbote, cada minuto cuenta y detenerse significa ventas perdidas. Con nuestro servicio de mantenimiento preventivo de computadoras, te ayudamos a tener tu equipo al día de forma rápida y sin salir de tu local. Vamos directo a tu bodega, librería o negocio con atención en el mismo día. Realizamos limpieza interna, cambio de pasta térmica, revisión de ventiladores y del disco, explicándote de manera clara y transparente cada paso del trabajo realizado para que trabajes con total confianza y puntualidad.",
+                "call_to_action": "Escríbenos por WhatsApp para agendar tu consulta antes de fin de año.",
+                "hashtags_or_keywords": "#MantenimientoPreventivo #TuEquipoAlDia #TecnoBarrio #Chimbote #SoporteTecnico"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-02",
+            "prompt_strategy": "baseline_generic",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Invitar a las familias a dejar lista la computadora antes del inicio de clases",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Mensajes promocionales",
+                "catalog_item": {
+                    "name": "Formateo e instalación de programas"
+                },
+                "instruction": "Invitar a las familias a dejar lista la computadora antes del inicio de clases"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe mensajes promocionales para promocionar «Formateo e instalación de programas». Invitar a las familias a dejar lista la computadora antes del inicio de clases.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 944,
+            "prompt_tokens": 115,
+            "completion_tokens": 131,
+            "created_at": "2026-12-25T21:46:33-05:00",
+            "updated_at": "2026-12-25T21:46:34-05:00",
+            "output": {
+                "generated_title": "¡Deja la computadora lista para el regreso a clases!",
+                "content_body": "Evita dolores de cabeza este inicio de ciclo escolar. Asegúrate de que la computadora de tus hijos funcione al 100% con nuestro servicio profesional de formateo e instalación de programas educativos, antivirus y herramientas esenciales para el estudio.",
+                "call_to_action": "Reserva tu cita hoy mismo y dale velocidad y seguridad a su equipo.",
+                "hashtags_or_keywords": "#RegresoAClases #FormateoDePCs #ComputadoraLista #Estudiantes #TecnologiaFamiliar"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-02",
+            "prompt_strategy": "structured_template",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Invitar a las familias a dejar lista la computadora antes del inicio de clases",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Mensajes promocionales",
+                    "expected_structure": "Encabezado de oferta + Beneficio/Descuento + Vigencia + Llamada a la acción"
+                },
+                "channel": {
+                    "name": "WhatsApp Business / Difusión",
+                    "max_length_chars": 600,
+                    "formatting_guidelines": "Mensaje breve, directo, personalizado, con oferta clara y respuesta rápida."
+                },
+                "catalog_item": {
+                    "name": "Formateo e instalación de programas"
+                },
+                "tone": "Profesional y cercano",
+                "instruction": "Invitar a las familias a dejar lista la computadora antes del inicio de clases"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Mensajes promocionales\n- Descripción: Textos breves para ofertas de temporada, descuentos o lanzamientos.\n- Estructura esperada: Encabezado de oferta + Beneficio/Descuento + Vigencia + Llamada a la acción\n- Objetivo o instrucción del usuario: Invitar a las familias a dejar lista la computadora antes del inicio de clases\n\n## Canal de publicación\n- Canal: WhatsApp Business / Difusión\n- Longitud máxima sugerida: 600 caracteres\n- Reglas de formato: Mensaje breve, directo, personalizado, con oferta clara y respuesta rápida.\n\n## Producto o servicio\n- Nombre: Formateo e instalación de programas\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono: Profesional y cercano",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 902,
+            "prompt_tokens": 362,
+            "completion_tokens": 138,
+            "created_at": "2026-12-25T21:46:38-05:00",
+            "updated_at": "2026-12-25T21:46:39-05:00",
+            "output": {
+                "generated_title": "¡Hola! ¿Tu computadora está lista para el inicio de clases?",
+                "content_body": "Evita retrasos y sorpresas de última hora. Deja la laptop o PC de casa a punto para este año escolar con nuestro servicio profesional de formateo e instalación de programas esenciales. Garantizamos un funcionamiento rápido y seguro para las tareas escolares. Promoción válida hasta fin de mes.",
+                "call_to_action": "Escríbenos ahora para separar tu cita y dejarla lista hoy mismo.",
+                "hashtags_or_keywords": "#RegresoAClases #SoporteTecnico #Computadoras #Peru"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-02",
+            "prompt_strategy": "contextualized_pyme",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Invitar a las familias a dejar lista la computadora antes del inicio de clases",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Mensajes promocionales",
+                    "expected_structure": "Encabezado de oferta + Beneficio/Descuento + Vigencia + Llamada a la acción"
+                },
+                "channel": {
+                    "name": "WhatsApp Business / Difusión",
+                    "max_length_chars": 600,
+                    "formatting_guidelines": "Mensaje breve, directo, personalizado, con oferta clara y respuesta rápida."
+                },
+                "company": {
+                    "Nombre": "TecnoBarrio",
+                    "Actividad económica": "Mantenimiento de computadoras",
+                    "Descripción del negocio": "Negocio de soporte técnico que ofrece mantenimiento preventivo y correctivo de computadoras a pequeños comercios y hogares de la zona.",
+                    "Propuesta de valor": "Atención en el mismo día, visita al local del cliente y explicación clara del trabajo realizado.",
+                    "Ubicación": "Chimbote, Áncash"
+                },
+                "brand": {
+                    "Tono de comunicación": "Cercano y profesional",
+                    "Estilo de redacción": "Claro y educativo, orientado a beneficios",
+                    "Términos o promesas prohibidas": "No prometer que el equipo nunca fallará; no ofrecer garantías ni descuentos",
+                    "Valores de marca": "Confianza, puntualidad y transparencia",
+                    "Términos clave a priorizar": "mantenimiento preventivo, tu equipo al día",
+                    "Estilo habitual de llamado a la acción": "Escríbenos por WhatsApp"
+                },
+                "audience": {
+                    "Segmento": "Hogares con estudiantes",
+                    "Tipo de cliente": "B2C",
+                    "Perfil": "Familias con hijos en colegio o universidad",
+                    "Necesidades y problemas": "Computadoras lentas para tareas y clases virtuales",
+                    "Motivaciones de compra": "Confianza y explicación clara del servicio"
+                },
+                "catalog_item": {
+                    "Tipo": "Servicio",
+                    "Nombre": "Formateo e instalación de programas",
+                    "Categoría": "Software",
+                    "Descripción": "Reinstalación del sistema operativo y de los programas de uso diario.",
+                    "Características o alcance": "Respaldo de archivos, instalación del sistema, ofimática y antivirus.",
+                    "Beneficios": "Equipo más rápido para estudiar y trabajar.",
+                    "Precio referencial": "Desde S/ 50 (referencial)"
+                },
+                "campaign": [],
+                "instruction": "Invitar a las familias a dejar lista la computadora antes del inicio de clases"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Usa únicamente los datos del contexto proporcionado; si un dato no figura, no lo supongas.\n- Respeta el tono y el estilo de la marca, y nunca uses los términos o promesas prohibidas.\n- Menciona el precio solo si aparece como «Precio referencial».\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Mensajes promocionales\n- Descripción: Textos breves para ofertas de temporada, descuentos o lanzamientos.\n- Estructura esperada: Encabezado de oferta + Beneficio/Descuento + Vigencia + Llamada a la acción\n- Objetivo o instrucción del usuario: Invitar a las familias a dejar lista la computadora antes del inicio de clases\n\n## Canal de publicación\n- Canal: WhatsApp Business / Difusión\n- Longitud máxima sugerida: 600 caracteres\n- Reglas de formato: Mensaje breve, directo, personalizado, con oferta clara y respuesta rápida.\n\n## Empresa\n- Nombre: TecnoBarrio\n- Actividad económica: Mantenimiento de computadoras\n- Descripción del negocio: Negocio de soporte técnico que ofrece mantenimiento preventivo y correctivo de computadoras a pequeños comercios y hogares de la zona.\n- Propuesta de valor: Atención en el mismo día, visita al local del cliente y explicación clara del trabajo realizado.\n- Ubicación: Chimbote, Áncash\n\n## Identidad de marca\n- Valores de marca: Confianza, puntualidad y transparencia\n- Términos clave a priorizar: mantenimiento preventivo, tu equipo al día\n- Estilo habitual de llamado a la acción: Escríbenos por WhatsApp\n\n## Público objetivo\n- Segmento: Hogares con estudiantes\n- Tipo de cliente: B2C\n- Perfil: Familias con hijos en colegio o universidad\n- Necesidades y problemas: Computadoras lentas para tareas y clases virtuales\n- Motivaciones de compra: Confianza y explicación clara del servicio\n\n## Producto o servicio\n- Tipo: Servicio\n- Nombre: Formateo e instalación de programas\n- Categoría: Software\n- Descripción: Reinstalación del sistema operativo y de los programas de uso diario.\n- Características o alcance: Respaldo de archivos, instalación del sistema, ofimática y antivirus.\n- Beneficios: Equipo más rápido para estudiar y trabajar.\n- Precio referencial: Desde S/ 50 (referencial)\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono de comunicación: Cercano y profesional\n- Estilo de redacción: Claro y educativo, orientado a beneficios\n- Términos o promesas prohibidas: No prometer que el equipo nunca fallará; no ofrecer garantías ni descuentos",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 992,
+            "prompt_tokens": 761,
+            "completion_tokens": 179,
+            "created_at": "2026-12-25T21:46:43-05:00",
+            "updated_at": "2026-12-25T21:46:44-05:00",
+            "output": {
+                "generated_title": "¡Deja la computadora lista para el inicio de clases con TecnoBarrio!",
+                "content_body": "Hola. Prepara tu equipo para las clases y evita demoras con nuestro servicio de formateo e instalación de programas. Con este servicio realizamos el respaldo de tus archivos, la instalación del sistema, programas de ofimática y antivirus para que tu equipo al día funcione mejor. Brindamos mantenimiento preventivo con atención en el mismo día, visitando tu hogar en Chimbote con total puntualidad y dándote una explicación clara del trabajo realizado. Precio referencial: Desde S/ 50.",
+                "call_to_action": "Escríbenos por WhatsApp",
+                "hashtags_or_keywords": "#TecnoBarrio #MantenimientoPreventivo #TuEquipoAlDia #Chimbote"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-03",
+            "prompt_strategy": "baseline_generic",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Presentar el servicio a bodegas y librerías que aún no son clientes",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Correos comerciales",
+                "catalog_item": {
+                    "name": "Mantenimiento preventivo de computadoras"
+                },
+                "instruction": "Presentar el servicio a bodegas y librerías que aún no son clientes"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe correos comerciales para promocionar «Mantenimiento preventivo de computadoras». Presentar el servicio a bodegas y librerías que aún no son clientes.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1414,
+            "prompt_tokens": 117,
+            "completion_tokens": 205,
+            "created_at": "2026-12-25T21:46:48-05:00",
+            "updated_at": "2026-12-25T21:46:49-05:00",
+            "output": {
+                "generated_title": "Protege tu negocio con nuestro mantenimiento preventivo de computadoras",
+                "content_body": "Hola. Esperamos que este mensaje le encuentre muy bien. En las bodegas y librerías, cada minuto cuenta y una computadora lenta o dañada puede frenar sus ventas y el control de su inventario. Por eso, ofrecemos un servicio especializado de mantenimiento preventivo de computadoras diseñado específicamente para pequeños y medianos negocios. Nos encargamos de optimizar la velocidad, limpiar archivos basura, actualizar su sistema y prevenir fallas inesperadas para que usted solo se preocupe por atender a sus clientes.",
+                "call_to_action": "Responda a este correo o contáctenos hoy mismo para agendar una evaluación gratuita de sus equipos y asegurar la continuidad de su negocio.",
+                "hashtags_or_keywords": "#MantenimientoPreventivo #SoporteTI #NegocioLocal #Bodegas #Librerias #OptimizacionDePC"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-03",
+            "prompt_strategy": "structured_template",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Presentar el servicio a bodegas y librerías que aún no son clientes",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Correos comerciales",
+                    "expected_structure": "Asunto + Preheader + Saludo + Cuerpo comercial + Cierre con CTA"
+                },
+                "channel": {
+                    "name": "Correo Comercial (Email)",
+                    "max_length_chars": 4000,
+                    "formatting_guidelines": "Línea de asunto atractiva, saludo personalizado, problema, solución, propuesta de valor y CTA único."
+                },
+                "catalog_item": {
+                    "name": "Mantenimiento preventivo de computadoras"
+                },
+                "tone": "Profesional y cercano",
+                "instruction": "Presentar el servicio a bodegas y librerías que aún no son clientes"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Correos comerciales\n- Descripción: Secuencias o correos de prospección, promoción y fidelización de clientes.\n- Estructura esperada: Asunto + Preheader + Saludo + Cuerpo comercial + Cierre con CTA\n- Objetivo o instrucción del usuario: Presentar el servicio a bodegas y librerías que aún no son clientes\n\n## Canal de publicación\n- Canal: Correo Comercial (Email)\n- Longitud máxima sugerida: 4000 caracteres\n- Reglas de formato: Línea de asunto atractiva, saludo personalizado, problema, solución, propuesta de valor y CTA único.\n\n## Producto o servicio\n- Nombre: Mantenimiento preventivo de computadoras\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono: Profesional y cercano",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1407,
+            "prompt_tokens": 369,
+            "completion_tokens": 259,
+            "created_at": "2026-12-25T21:46:53-05:00",
+            "updated_at": "2026-12-25T21:46:54-05:00",
+            "output": {
+                "generated_title": "Optimiza las computadoras de tu negocio sin detener la atención al cliente",
+                "content_body": "Hola, estimado emprendedor. Espero que este mensaje lo encuentre muy bien. Administrar una bodega o una librería exige estar atento a cada detalle, desde el inventario hasta la atención rápida en caja. Sabemos que cuando una computadora falla, las ventas se detienen y los clientes esperan. Las fallas repentinas en los equipos de cómputo generan retrasos y dolores de cabeza innecesarios en el momento más inoportuno. Por eso, ofrecemos un servicio especializado de mantenimiento preventivo de computadoras diseñado especialmente para pequeños negocios como el suyo. Nuestro trabajo consiste en revisar el sistema, limpiar los componentes internos, optimizar la velocidad y prevenir cualquier desperfecto antes de que afecte su jornada diaria. Así, sus equipos funcionarán de manera fluida y usted podrá concentrarse en hacer crecer su negocio con total tranquilidad.",
+                "call_to_action": "Responda a este correo para coordinar una evaluación inicial de sus equipos y asegurar la continuidad de su negocio.",
+                "hashtags_or_keywords": "#SoporteTecnico #MantenimientoPreventivo #NegocioPeruano #ProductividadEmpresarial"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-03",
+            "prompt_strategy": "contextualized_pyme",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Presentar el servicio a bodegas y librerías que aún no son clientes",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Correos comerciales",
+                    "expected_structure": "Asunto + Preheader + Saludo + Cuerpo comercial + Cierre con CTA"
+                },
+                "channel": {
+                    "name": "Correo Comercial (Email)",
+                    "max_length_chars": 4000,
+                    "formatting_guidelines": "Línea de asunto atractiva, saludo personalizado, problema, solución, propuesta de valor y CTA único."
+                },
+                "company": {
+                    "Nombre": "TecnoBarrio",
+                    "Actividad económica": "Mantenimiento de computadoras",
+                    "Descripción del negocio": "Negocio de soporte técnico que ofrece mantenimiento preventivo y correctivo de computadoras a pequeños comercios y hogares de la zona.",
+                    "Propuesta de valor": "Atención en el mismo día, visita al local del cliente y explicación clara del trabajo realizado.",
+                    "Ubicación": "Chimbote, Áncash"
+                },
+                "brand": {
+                    "Tono de comunicación": "Cercano y profesional",
+                    "Estilo de redacción": "Claro y educativo, orientado a beneficios",
+                    "Términos o promesas prohibidas": "No prometer que el equipo nunca fallará; no ofrecer garantías ni descuentos",
+                    "Valores de marca": "Confianza, puntualidad y transparencia",
+                    "Términos clave a priorizar": "mantenimiento preventivo, tu equipo al día",
+                    "Estilo habitual de llamado a la acción": "Escríbenos por WhatsApp"
+                },
+                "audience": {
+                    "Segmento": "Pequeños negocios de la zona",
+                    "Tipo de cliente": "B2B",
+                    "Perfil": "Bodegas, librerías y cabinas de Chimbote con 1 a 5 computadoras",
+                    "Necesidades y problemas": "Fallas por acumulación de polvo, equipos lentos y ventas perdidas cuando la computadora se detiene",
+                    "Motivaciones de compra": "Rapidez de atención y precio accesible"
+                },
+                "catalog_item": {
+                    "Tipo": "Servicio",
+                    "Nombre": "Mantenimiento preventivo de computadoras",
+                    "Categoría": "Mantenimiento",
+                    "Descripción": "Limpieza interna y revisión básica del equipo en el local del cliente.",
+                    "Características o alcance": "Limpieza de polvo, cambio de pasta térmica, revisión de ventiladores y del disco.",
+                    "Beneficios": "Ayuda a prevenir fallas por acumulación de polvo.",
+                    "Afirmaciones que deben evitarse": "No garantizar que el equipo no volverá a fallar"
+                },
+                "campaign": [],
+                "instruction": "Presentar el servicio a bodegas y librerías que aún no son clientes"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Usa únicamente los datos del contexto proporcionado; si un dato no figura, no lo supongas.\n- Respeta el tono y el estilo de la marca, y nunca uses los términos o promesas prohibidas.\n- Menciona el precio solo si aparece como «Precio referencial».\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Correos comerciales\n- Descripción: Secuencias o correos de prospección, promoción y fidelización de clientes.\n- Estructura esperada: Asunto + Preheader + Saludo + Cuerpo comercial + Cierre con CTA\n- Objetivo o instrucción del usuario: Presentar el servicio a bodegas y librerías que aún no son clientes\n\n## Canal de publicación\n- Canal: Correo Comercial (Email)\n- Longitud máxima sugerida: 4000 caracteres\n- Reglas de formato: Línea de asunto atractiva, saludo personalizado, problema, solución, propuesta de valor y CTA único.\n\n## Empresa\n- Nombre: TecnoBarrio\n- Actividad económica: Mantenimiento de computadoras\n- Descripción del negocio: Negocio de soporte técnico que ofrece mantenimiento preventivo y correctivo de computadoras a pequeños comercios y hogares de la zona.\n- Propuesta de valor: Atención en el mismo día, visita al local del cliente y explicación clara del trabajo realizado.\n- Ubicación: Chimbote, Áncash\n\n## Identidad de marca\n- Valores de marca: Confianza, puntualidad y transparencia\n- Términos clave a priorizar: mantenimiento preventivo, tu equipo al día\n- Estilo habitual de llamado a la acción: Escríbenos por WhatsApp\n\n## Público objetivo\n- Segmento: Pequeños negocios de la zona\n- Tipo de cliente: B2B\n- Perfil: Bodegas, librerías y cabinas de Chimbote con 1 a 5 computadoras\n- Necesidades y problemas: Fallas por acumulación de polvo, equipos lentos y ventas perdidas cuando la computadora se detiene\n- Motivaciones de compra: Rapidez de atención y precio accesible\n\n## Producto o servicio\n- Tipo: Servicio\n- Nombre: Mantenimiento preventivo de computadoras\n- Categoría: Mantenimiento\n- Descripción: Limpieza interna y revisión básica del equipo en el local del cliente.\n- Características o alcance: Limpieza de polvo, cambio de pasta térmica, revisión de ventiladores y del disco.\n- Beneficios: Ayuda a prevenir fallas por acumulación de polvo.\n- Afirmaciones que deben evitarse: No garantizar que el equipo no volverá a fallar\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono de comunicación: Cercano y profesional\n- Estilo de redacción: Claro y educativo, orientado a beneficios\n- Términos o promesas prohibidas: No prometer que el equipo nunca fallará; no ofrecer garantías ni descuentos",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1209,
+            "prompt_tokens": 808,
+            "completion_tokens": 203,
+            "created_at": "2026-12-25T21:46:58-05:00",
+            "updated_at": "2026-12-25T21:47:00-05:00",
+            "output": {
+                "generated_title": "Asunto: Evita que tu computadora se detenga y mantén tu negocio en marcha con TecnoBarrio",
+                "content_body": "Hola, estimado dueño de negocio. En las bodegas y librerías de Chimbote, una computadora lenta o detenida significa ventas perdidas y retrasos en la atención a tus clientes. Muchas veces, estos problemas ocurren por la acumulación de polvo dentro del equipo. En TecnoBarrio te ayudamos con el mantenimiento preventivo para mantener tu equipo al día. Acudimos directamente a tu local en Chimbote con atención en el mismo día, ofreciéndote una limpieza interna, cambio de pasta térmica, revisión de ventiladores y del disco, además de una explicación clara de todo el trabajo realizado con total transparencia y puntualidad.",
+                "call_to_action": "Escríbenos por WhatsApp para coordinar la visita a tu local.",
+                "hashtags_or_keywords": null
+            }
+        },
+        {
+            "experiment_case_code": "CASO-04",
+            "prompt_strategy": "baseline_generic",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Describir el producto para la página web destacando su origen orgánico",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Descripciones de productos",
+                "catalog_item": {
+                    "name": "Fertilizante orgánico foliar"
+                },
+                "instruction": "Describir el producto para la página web destacando su origen orgánico"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe descripciones de productos para promocionar «Fertilizante orgánico foliar». Describir el producto para la página web destacando su origen orgánico.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1038,
+            "prompt_tokens": 116,
+            "completion_tokens": 157,
+            "created_at": "2026-12-25T21:47:04-05:00",
+            "updated_at": "2026-12-25T21:47:05-05:00",
+            "output": {
+                "generated_title": "Fertilizante Orgánico Foliar: Nutrición Natural para tus Cultivos",
+                "content_body": "Descubre nuestro fertilizante orgánico foliar, una solución 100% natural diseñada para nutrir tus plantas de manera eficiente y sostenible. Gracias a su aplicación directa en las hojas, mejora la absorción de nutrientes esenciales, estimula el crecimiento vigoroso y fortalece las defensas naturales de tus cultivos sin químicos sintéticos.",
+                "call_to_action": "Compra ahora y dale a tus plantas el cuidado natural que se merecen.",
+                "hashtags_or_keywords": "#FertilizanteOrganico #AgriculturaSostenible #JardineriaEcologica #NutricionVegetal"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-04",
+            "prompt_strategy": "structured_template",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Describir el producto para la página web destacando su origen orgánico",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Descripciones de productos",
+                    "expected_structure": "Nombre comercial + Resumen atractivo + Características + Beneficios clave + CTA"
+                },
+                "channel": {
+                    "name": "Página Web / Landing Page",
+                    "max_length_chars": 5000,
+                    "formatting_guidelines": "Estructura jerárquica con H1 persuasivo, subtítulo de propuesta de valor, bloques de beneficios, prueba social y CTA."
+                },
+                "catalog_item": {
+                    "name": "Fertilizante orgánico foliar"
+                },
+                "tone": "Profesional y cercano",
+                "instruction": "Describir el producto para la página web destacando su origen orgánico"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Descripciones de productos\n- Descripción: Fichas comerciales orientadas a destacar características técnicas y beneficios del producto.\n- Estructura esperada: Nombre comercial + Resumen atractivo + Características + Beneficios clave + CTA\n- Objetivo o instrucción del usuario: Describir el producto para la página web destacando su origen orgánico\n\n## Canal de publicación\n- Canal: Página Web / Landing Page\n- Longitud máxima sugerida: 5000 caracteres\n- Reglas de formato: Estructura jerárquica con H1 persuasivo, subtítulo de propuesta de valor, bloques de beneficios, prueba social y CTA.\n\n## Producto o servicio\n- Nombre: Fertilizante orgánico foliar\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono: Profesional y cercano",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1647,
+            "prompt_tokens": 371,
+            "completion_tokens": 300,
+            "created_at": "2026-12-25T21:47:09-05:00",
+            "updated_at": "2026-12-25T21:47:10-05:00",
+            "output": {
+                "generated_title": "Fertilizante Orgánico Foliar: Nutrición natural y efectiva para tus cultivos",
+                "content_body": "Dale a tus plantas el impulso que necesitan con nuestro fertilizante orgánico foliar de alta calidad. Desarrollado especialmente para agricultores y amantes de la jardinería en el Perú que buscan cuidar la tierra mientras obtienen cosechas abundantes y saludables. Este producto aprovecha lo mejor de la naturaleza para fortalecer el follaje de tus cultivos de manera rápida y directa, mejorando su resistencia natural frente a factores externos. Entre sus principales características destacan su origen 100 por ciento orgánico, su fácil aplicación por aspersión foliar y su fórmula equilibrada con micronutrientes esenciales. Los beneficios clave que notarás en tus plantas incluyen un verdor más intenso, un desarrollo vegetativo vigoroso y una mejor absorción de nutrientes a través de las hojas. Además, al tratarse de una alternativa respetuosa con el medio ambiente, cuidas la salud del suelo y promueves una agricultura sostenible. Nuestros clientes nos respaldan: agricultores locales ya han comprobado el incremento en la vitalidad de sus cosechas usando nuestra fórmula natural.",
+                "call_to_action": "Compra ahora tu fertilizante orgánico foliar y potencia tus cultivos",
+                "hashtags_or_keywords": "#AgriculturaOrgánica #FertilizanteFoliar #CultivosSaludables #AgroPeru"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-04",
+            "prompt_strategy": "contextualized_pyme",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Describir el producto para la página web destacando su origen orgánico",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Descripciones de productos",
+                    "expected_structure": "Nombre comercial + Resumen atractivo + Características + Beneficios clave + CTA"
+                },
+                "channel": {
+                    "name": "Página Web / Landing Page",
+                    "max_length_chars": 5000,
+                    "formatting_guidelines": "Estructura jerárquica con H1 persuasivo, subtítulo de propuesta de valor, bloques de beneficios, prueba social y CTA."
+                },
+                "company": {
+                    "Nombre": "AgroVerde Santa",
+                    "Actividad económica": "Agroindustria - insumos agrícolas",
+                    "Descripción del negocio": "Distribuidora de fertilizantes orgánicos y asesoría técnica para pequeños productores del valle del Santa.",
+                    "Propuesta de valor": "Insumos orgánicos con asesoría de campo incluida y entrega en chacra.",
+                    "Ubicación": "Valle del Santa, Áncash"
+                },
+                "brand": {
+                    "Tono de comunicación": "Técnico y confiable",
+                    "Estilo de redacción": "Directo, con datos prácticos para el agricultor",
+                    "Términos o promesas prohibidas": "No prometer porcentajes de aumento de cosecha; no afirmar que reemplaza todo fertilizante químico",
+                    "Valores de marca": "Sostenibilidad, cercanía con el productor y resultados en campo",
+                    "Términos clave a priorizar": "abono orgánico, suelo sano, asesoría en chacra",
+                    "Estilo habitual de llamado a la acción": "Llama o escribe para agendar una visita técnica"
+                },
+                "audience": {
+                    "Segmento": "Pequeños productores agrícolas",
+                    "Tipo de cliente": "B2C",
+                    "Perfil": "Agricultores de 1 a 10 hectáreas en el valle del Santa (espárrago, maíz, palta)",
+                    "Necesidades y problemas": "Suelos desgastados, costo alto de fertilizantes y poca asistencia técnica",
+                    "Motivaciones de compra": "Resultados visibles en campo, precio y acompañamiento técnico"
+                },
+                "catalog_item": {
+                    "Tipo": "Producto",
+                    "Nombre": "Fertilizante orgánico foliar",
+                    "Categoría": "Fertilizantes",
+                    "Descripción": "Fertilizante líquido de origen orgánico para aplicación foliar.",
+                    "Características o alcance": "Presentación de 1 L y 20 L; a base de extractos vegetales y aminoácidos.",
+                    "Beneficios": "Complementa la nutrición del cultivo y favorece un suelo más sano.",
+                    "Afirmaciones que deben evitarse": "No indicar dosis sin asesoría técnica"
+                },
+                "campaign": [],
+                "instruction": "Describir el producto para la página web destacando su origen orgánico"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Usa únicamente los datos del contexto proporcionado; si un dato no figura, no lo supongas.\n- Respeta el tono y el estilo de la marca, y nunca uses los términos o promesas prohibidas.\n- Menciona el precio solo si aparece como «Precio referencial».\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Descripciones de productos\n- Descripción: Fichas comerciales orientadas a destacar características técnicas y beneficios del producto.\n- Estructura esperada: Nombre comercial + Resumen atractivo + Características + Beneficios clave + CTA\n- Objetivo o instrucción del usuario: Describir el producto para la página web destacando su origen orgánico\n\n## Canal de publicación\n- Canal: Página Web / Landing Page\n- Longitud máxima sugerida: 5000 caracteres\n- Reglas de formato: Estructura jerárquica con H1 persuasivo, subtítulo de propuesta de valor, bloques de beneficios, prueba social y CTA.\n\n## Empresa\n- Nombre: AgroVerde Santa\n- Actividad económica: Agroindustria - insumos agrícolas\n- Descripción del negocio: Distribuidora de fertilizantes orgánicos y asesoría técnica para pequeños productores del valle del Santa.\n- Propuesta de valor: Insumos orgánicos con asesoría de campo incluida y entrega en chacra.\n- Ubicación: Valle del Santa, Áncash\n\n## Identidad de marca\n- Valores de marca: Sostenibilidad, cercanía con el productor y resultados en campo\n- Términos clave a priorizar: abono orgánico, suelo sano, asesoría en chacra\n- Estilo habitual de llamado a la acción: Llama o escribe para agendar una visita técnica\n\n## Público objetivo\n- Segmento: Pequeños productores agrícolas\n- Tipo de cliente: B2C\n- Perfil: Agricultores de 1 a 10 hectáreas en el valle del Santa (espárrago, maíz, palta)\n- Necesidades y problemas: Suelos desgastados, costo alto de fertilizantes y poca asistencia técnica\n- Motivaciones de compra: Resultados visibles en campo, precio y acompañamiento técnico\n\n## Producto o servicio\n- Tipo: Producto\n- Nombre: Fertilizante orgánico foliar\n- Categoría: Fertilizantes\n- Descripción: Fertilizante líquido de origen orgánico para aplicación foliar.\n- Características o alcance: Presentación de 1 L y 20 L; a base de extractos vegetales y aminoácidos.\n- Beneficios: Complementa la nutrición del cultivo y favorece un suelo más sano.\n- Afirmaciones que deben evitarse: No indicar dosis sin asesoría técnica\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono de comunicación: Técnico y confiable\n- Estilo de redacción: Directo, con datos prácticos para el agricultor\n- Términos o promesas prohibidas: No prometer porcentajes de aumento de cosecha; no afirmar que reemplaza todo fertilizante químico",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1353,
+            "prompt_tokens": 830,
+            "completion_tokens": 201,
+            "created_at": "2026-12-25T21:47:14-05:00",
+            "updated_at": "2026-12-25T21:47:16-05:00",
+            "output": {
+                "generated_title": "Fertilizante orgánico foliar para potenciar tus cultivos en el valle del Santa",
+                "content_body": "Nutrición natural y de origen orgánico para fortalecer tus cultivos de espárrago, maíz y palta. Nuestro fertilizante líquido de aplicación foliar está elaborado a base de extractos vegetales y aminoácidos para complementar la nutrición de tu producción. Disponible en presentaciones de 1 L y 20 L para adaptarse a las necesidades de tu terreno. Trabaja con insumos que promueven un suelo sano mientras obtienes resultados visibles en campo con el respaldo de nuestra asesoría en chacra y entrega directa en tu terreno.",
+                "call_to_action": "Llama o escribe para agendar una visita técnica",
+                "hashtags_or_keywords": "#AgroVerdeSanta #FertilizanteOrganico #SueloSano #AsesoriaEnChacra #AgriculturaAncash"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-05",
+            "prompt_strategy": "baseline_generic",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Conseguir que los agricultores agenden una visita técnica",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Anuncios publicitarios",
+                "catalog_item": {
+                    "name": "Asesoría técnica en chacra"
+                },
+                "instruction": "Conseguir que los agricultores agenden una visita técnica"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe anuncios publicitarios para promocionar «Asesoría técnica en chacra». Conseguir que los agricultores agenden una visita técnica.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1069,
+            "prompt_tokens": 112,
+            "completion_tokens": 137,
+            "created_at": "2026-12-25T21:47:20-05:00",
+            "updated_at": "2026-12-25T21:47:21-05:00",
+            "output": {
+                "generated_title": "¡Maximiza el rendimiento de tu chacra con asesoría técnica profesional!",
+                "content_body": "No dejes al azar la salud de tus cultivos. Nuestros expertos agrónomos analizan tu suelo, identifican plagas a tiempo y te ofrecen soluciones prácticas para aumentar tu cosecha y reducir costos. Invierte en el futuro de tu tierra con un acompañamiento personalizado.",
+                "call_to_action": "Agenda tu visita técnica hoy mismo y recibe un diagnóstico inicial.",
+                "hashtags_or_keywords": "#AsesoriaTecnica #AgriculturaEficaz #RendimientoAgricola #VisitaAgro"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-05",
+            "prompt_strategy": "structured_template",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Conseguir que los agricultores agenden una visita técnica",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Anuncios publicitarios",
+                    "expected_structure": "Titular principal + Texto primario + Descripción corta + Botón CTA"
+                },
+                "channel": {
+                    "name": "Facebook Comercial",
+                    "max_length_chars": 1500,
+                    "formatting_guidelines": "Tono conversacional y cercano, enfoque en beneficios prácticos, enlace o contacto directo por mensaje."
+                },
+                "catalog_item": {
+                    "name": "Asesoría técnica en chacra"
+                },
+                "tone": "Profesional y cercano",
+                "instruction": "Conseguir que los agricultores agenden una visita técnica"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Anuncios publicitarios\n- Descripción: Textos cortos de alta conversión para pauta digital en buscadores o redes sociales.\n- Estructura esperada: Titular principal + Texto primario + Descripción corta + Botón CTA\n- Objetivo o instrucción del usuario: Conseguir que los agricultores agenden una visita técnica\n\n## Canal de publicación\n- Canal: Facebook Comercial\n- Longitud máxima sugerida: 1500 caracteres\n- Reglas de formato: Tono conversacional y cercano, enfoque en beneficios prácticos, enlace o contacto directo por mensaje.\n\n## Producto o servicio\n- Nombre: Asesoría técnica en chacra\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono: Profesional y cercano",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1119,
+            "prompt_tokens": 359,
+            "completion_tokens": 172,
+            "created_at": "2026-12-25T21:47:25-05:00",
+            "updated_at": "2026-12-25T21:47:26-05:00",
+            "output": {
+                "generated_title": "Optimiza tu cosecha con una asesoría técnica en tu propia chacra",
+                "content_body": "Hola, estimado agricultor. Sabemos que el rendimiento de tus cultivos es lo más importante para ti y tu familia. Por eso, ponemos a tu disposición a nuestro equipo de expertos para realizar una visita técnica directamente en tu terreno. Analizamos el suelo, identificamos plagas a tiempo y te damos recomendaciones prácticas para mejorar la producción de tu campaña sin complicaciones. Queremos que cada inversión que hagas en tu chacra dé los mejores frutos.",
+                "call_to_action": "Envíanos un mensaje para agendar tu visita técnica hoy mismo.",
+                "hashtags_or_keywords": "#AgriculturaPeruana #AsesoriaTecnica #AgroPeru #MejorCosecha #Agricultores"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-05",
+            "prompt_strategy": "contextualized_pyme",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Conseguir que los agricultores agenden una visita técnica",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Anuncios publicitarios",
+                    "expected_structure": "Titular principal + Texto primario + Descripción corta + Botón CTA"
+                },
+                "channel": {
+                    "name": "Facebook Comercial",
+                    "max_length_chars": 1500,
+                    "formatting_guidelines": "Tono conversacional y cercano, enfoque en beneficios prácticos, enlace o contacto directo por mensaje."
+                },
+                "company": {
+                    "Nombre": "AgroVerde Santa",
+                    "Actividad económica": "Agroindustria - insumos agrícolas",
+                    "Descripción del negocio": "Distribuidora de fertilizantes orgánicos y asesoría técnica para pequeños productores del valle del Santa.",
+                    "Propuesta de valor": "Insumos orgánicos con asesoría de campo incluida y entrega en chacra.",
+                    "Ubicación": "Valle del Santa, Áncash"
+                },
+                "brand": {
+                    "Tono de comunicación": "Técnico y confiable",
+                    "Estilo de redacción": "Directo, con datos prácticos para el agricultor",
+                    "Términos o promesas prohibidas": "No prometer porcentajes de aumento de cosecha; no afirmar que reemplaza todo fertilizante químico",
+                    "Valores de marca": "Sostenibilidad, cercanía con el productor y resultados en campo",
+                    "Términos clave a priorizar": "abono orgánico, suelo sano, asesoría en chacra",
+                    "Estilo habitual de llamado a la acción": "Llama o escribe para agendar una visita técnica"
+                },
+                "audience": {
+                    "Segmento": "Pequeños productores agrícolas",
+                    "Tipo de cliente": "B2C",
+                    "Perfil": "Agricultores de 1 a 10 hectáreas en el valle del Santa (espárrago, maíz, palta)",
+                    "Necesidades y problemas": "Suelos desgastados, costo alto de fertilizantes y poca asistencia técnica",
+                    "Motivaciones de compra": "Resultados visibles en campo, precio y acompañamiento técnico"
+                },
+                "catalog_item": {
+                    "Tipo": "Servicio",
+                    "Nombre": "Asesoría técnica en chacra",
+                    "Categoría": "Asesoría",
+                    "Descripción": "Visita de un técnico agrónomo para evaluar el suelo y el plan de fertilización.",
+                    "Características o alcance": "Diagnóstico visual del cultivo, toma de muestra de suelo y recomendaciones escritas.",
+                    "Beneficios": "Decisiones de fertilización mejor informadas."
+                },
+                "campaign": [],
+                "instruction": "Conseguir que los agricultores agenden una visita técnica"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Usa únicamente los datos del contexto proporcionado; si un dato no figura, no lo supongas.\n- Respeta el tono y el estilo de la marca, y nunca uses los términos o promesas prohibidas.\n- Menciona el precio solo si aparece como «Precio referencial».\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Anuncios publicitarios\n- Descripción: Textos cortos de alta conversión para pauta digital en buscadores o redes sociales.\n- Estructura esperada: Titular principal + Texto primario + Descripción corta + Botón CTA\n- Objetivo o instrucción del usuario: Conseguir que los agricultores agenden una visita técnica\n\n## Canal de publicación\n- Canal: Facebook Comercial\n- Longitud máxima sugerida: 1500 caracteres\n- Reglas de formato: Tono conversacional y cercano, enfoque en beneficios prácticos, enlace o contacto directo por mensaje.\n\n## Empresa\n- Nombre: AgroVerde Santa\n- Actividad económica: Agroindustria - insumos agrícolas\n- Descripción del negocio: Distribuidora de fertilizantes orgánicos y asesoría técnica para pequeños productores del valle del Santa.\n- Propuesta de valor: Insumos orgánicos con asesoría de campo incluida y entrega en chacra.\n- Ubicación: Valle del Santa, Áncash\n\n## Identidad de marca\n- Valores de marca: Sostenibilidad, cercanía con el productor y resultados en campo\n- Términos clave a priorizar: abono orgánico, suelo sano, asesoría en chacra\n- Estilo habitual de llamado a la acción: Llama o escribe para agendar una visita técnica\n\n## Público objetivo\n- Segmento: Pequeños productores agrícolas\n- Tipo de cliente: B2C\n- Perfil: Agricultores de 1 a 10 hectáreas en el valle del Santa (espárrago, maíz, palta)\n- Necesidades y problemas: Suelos desgastados, costo alto de fertilizantes y poca asistencia técnica\n- Motivaciones de compra: Resultados visibles en campo, precio y acompañamiento técnico\n\n## Producto o servicio\n- Tipo: Servicio\n- Nombre: Asesoría técnica en chacra\n- Categoría: Asesoría\n- Descripción: Visita de un técnico agrónomo para evaluar el suelo y el plan de fertilización.\n- Características o alcance: Diagnóstico visual del cultivo, toma de muestra de suelo y recomendaciones escritas.\n- Beneficios: Decisiones de fertilización mejor informadas.\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono de comunicación: Técnico y confiable\n- Estilo de redacción: Directo, con datos prácticos para el agricultor\n- Términos o promesas prohibidas: No prometer porcentajes de aumento de cosecha; no afirmar que reemplaza todo fertilizante químico",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1437,
+            "prompt_tokens": 794,
+            "completion_tokens": 217,
+            "created_at": "2026-12-25T21:47:30-05:00",
+            "updated_at": "2026-12-25T21:47:31-05:00",
+            "output": {
+                "generated_title": "Mejora tus cultivos con nuestra asesoría técnica en chacra en el valle del Santa",
+                "content_body": "Agricultor del valle del Santa, ¿notas tus suelos desgastados y buscas mejores resultados en tus cultivos de espárrago, maíz o palta? En AgroVerde Santa te ayudamos a cuidar tu inversión con nuestro servicio de asesoría técnica en chacra. Un técnico agrónomo visitará tu terreno para realizar un diagnóstico visual del cultivo, toma de muestra de suelo y entregarte recomendaciones escritas para que tomes decisiones mejor informadas sobre tu plan de fertilización. Combina esto con nuestro abono orgánico para mantener un suelo sano y lograr resultados visibles en campo con el acompañamiento que necesitas.",
+                "call_to_action": "Llama o escribe para agendar una visita técnica",
+                "hashtags_or_keywords": "#AgroVerdeSanta #AsesoriaEnChacra #SueloSano #AbonoOrganico #AgriculturaAncash"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-06",
+            "prompt_strategy": "baseline_generic",
+            "status": "failed",
+            "error_message": "La API de Gemini respondió con error 503. Detalle: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "user_instruction": "Dar a conocer el fertilizante entre productores jóvenes del valle",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Publicaciones para redes sociales",
+                "catalog_item": {
+                    "name": "Fertilizante orgánico foliar"
+                },
+                "instruction": "Dar a conocer el fertilizante entre productores jóvenes del valle"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe publicaciones para redes sociales para promocionar «Fertilizante orgánico foliar». Dar a conocer el fertilizante entre productores jóvenes del valle.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 518,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "created_at": "2026-12-25T21:47:35-05:00",
+            "updated_at": "2026-12-25T21:47:36-05:00",
+            "output": null
+        },
+        {
+            "experiment_case_code": "CASO-06",
+            "prompt_strategy": "structured_template",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Dar a conocer el fertilizante entre productores jóvenes del valle",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Publicaciones para redes sociales",
+                    "expected_structure": "Título/Gancho + Cuerpo persuasivo + Llamado a la acción + Hashtags"
+                },
+                "channel": {
+                    "name": "Instagram (Feed / Reels Copy)",
+                    "max_length_chars": 2200,
+                    "formatting_guidelines": "Gancho inicial en primera línea, beneficios en viñetas breves, llamado a la acción y 5 a 8 hashtags relevantes."
+                },
+                "catalog_item": {
+                    "name": "Fertilizante orgánico foliar"
+                },
+                "tone": "Profesional y cercano",
+                "instruction": "Dar a conocer el fertilizante entre productores jóvenes del valle"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Publicaciones para redes sociales\n- Descripción: Piezas dinámicas para redes sociales adaptadas al canal y público objetivo.\n- Estructura esperada: Título/Gancho + Cuerpo persuasivo + Llamado a la acción + Hashtags\n- Objetivo o instrucción del usuario: Dar a conocer el fertilizante entre productores jóvenes del valle\n\n## Canal de publicación\n- Canal: Instagram (Feed / Reels Copy)\n- Longitud máxima sugerida: 2200 caracteres\n- Reglas de formato: Gancho inicial en primera línea, beneficios en viñetas breves, llamado a la acción y 5 a 8 hashtags relevantes.\n\n## Producto o servicio\n- Nombre: Fertilizante orgánico foliar\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono: Profesional y cercano",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1013,
+            "prompt_tokens": 373,
+            "completion_tokens": 192,
+            "created_at": "2026-12-25T21:47:40-05:00",
+            "updated_at": "2026-12-25T21:47:41-05:00",
+            "output": {
+                "generated_title": "¡Potencia el rendimiento de tus cultivos con nuestro fertilizante orgánico foliar!",
+                "content_body": "Lleva la producción de tu chacra al siguiente nivel con una nutrición moderna y sostenible.\n\n- Absorción rápida directa a las hojas para un efecto inmediato.\n- Estimula el crecimiento vigoroso desde las primeras aplicaciones.\n- Mejora la calidad y resistencia natural de tus cosechas frente al clima del valle.\n- 100% orgánico, cuida tus tierras para las próximas generaciones.",
+                "call_to_action": "Escríbenos por mensaje directo para recibir asesoría personalizada y conocer más sobre sus beneficios.",
+                "hashtags_or_keywords": "#AgriculturaModerna #FertilizanteOrganico #ProductoresDelValle #CultivosSostenibles #CampoPeruano #AgriculturaOrganica #EmprendimientoRural"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-06",
+            "prompt_strategy": "contextualized_pyme",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Dar a conocer el fertilizante entre productores jóvenes del valle",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Publicaciones para redes sociales",
+                    "expected_structure": "Título/Gancho + Cuerpo persuasivo + Llamado a la acción + Hashtags"
+                },
+                "channel": {
+                    "name": "Instagram (Feed / Reels Copy)",
+                    "max_length_chars": 2200,
+                    "formatting_guidelines": "Gancho inicial en primera línea, beneficios en viñetas breves, llamado a la acción y 5 a 8 hashtags relevantes."
+                },
+                "company": {
+                    "Nombre": "AgroVerde Santa",
+                    "Actividad económica": "Agroindustria - insumos agrícolas",
+                    "Descripción del negocio": "Distribuidora de fertilizantes orgánicos y asesoría técnica para pequeños productores del valle del Santa.",
+                    "Propuesta de valor": "Insumos orgánicos con asesoría de campo incluida y entrega en chacra.",
+                    "Ubicación": "Valle del Santa, Áncash"
+                },
+                "brand": {
+                    "Tono de comunicación": "Técnico y confiable",
+                    "Estilo de redacción": "Directo, con datos prácticos para el agricultor",
+                    "Términos o promesas prohibidas": "No prometer porcentajes de aumento de cosecha; no afirmar que reemplaza todo fertilizante químico",
+                    "Valores de marca": "Sostenibilidad, cercanía con el productor y resultados en campo",
+                    "Términos clave a priorizar": "abono orgánico, suelo sano, asesoría en chacra",
+                    "Estilo habitual de llamado a la acción": "Llama o escribe para agendar una visita técnica"
+                },
+                "audience": {
+                    "Segmento": "Pequeños productores agrícolas",
+                    "Tipo de cliente": "B2C",
+                    "Perfil": "Agricultores de 1 a 10 hectáreas en el valle del Santa (espárrago, maíz, palta)",
+                    "Necesidades y problemas": "Suelos desgastados, costo alto de fertilizantes y poca asistencia técnica",
+                    "Motivaciones de compra": "Resultados visibles en campo, precio y acompañamiento técnico"
+                },
+                "catalog_item": {
+                    "Tipo": "Producto",
+                    "Nombre": "Fertilizante orgánico foliar",
+                    "Categoría": "Fertilizantes",
+                    "Descripción": "Fertilizante líquido de origen orgánico para aplicación foliar.",
+                    "Características o alcance": "Presentación de 1 L y 20 L; a base de extractos vegetales y aminoácidos.",
+                    "Beneficios": "Complementa la nutrición del cultivo y favorece un suelo más sano.",
+                    "Afirmaciones que deben evitarse": "No indicar dosis sin asesoría técnica"
+                },
+                "campaign": [],
+                "instruction": "Dar a conocer el fertilizante entre productores jóvenes del valle"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Usa únicamente los datos del contexto proporcionado; si un dato no figura, no lo supongas.\n- Respeta el tono y el estilo de la marca, y nunca uses los términos o promesas prohibidas.\n- Menciona el precio solo si aparece como «Precio referencial».\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Publicaciones para redes sociales\n- Descripción: Piezas dinámicas para redes sociales adaptadas al canal y público objetivo.\n- Estructura esperada: Título/Gancho + Cuerpo persuasivo + Llamado a la acción + Hashtags\n- Objetivo o instrucción del usuario: Dar a conocer el fertilizante entre productores jóvenes del valle\n\n## Canal de publicación\n- Canal: Instagram (Feed / Reels Copy)\n- Longitud máxima sugerida: 2200 caracteres\n- Reglas de formato: Gancho inicial en primera línea, beneficios en viñetas breves, llamado a la acción y 5 a 8 hashtags relevantes.\n\n## Empresa\n- Nombre: AgroVerde Santa\n- Actividad económica: Agroindustria - insumos agrícolas\n- Descripción del negocio: Distribuidora de fertilizantes orgánicos y asesoría técnica para pequeños productores del valle del Santa.\n- Propuesta de valor: Insumos orgánicos con asesoría de campo incluida y entrega en chacra.\n- Ubicación: Valle del Santa, Áncash\n\n## Identidad de marca\n- Valores de marca: Sostenibilidad, cercanía con el productor y resultados en campo\n- Términos clave a priorizar: abono orgánico, suelo sano, asesoría en chacra\n- Estilo habitual de llamado a la acción: Llama o escribe para agendar una visita técnica\n\n## Público objetivo\n- Segmento: Pequeños productores agrícolas\n- Tipo de cliente: B2C\n- Perfil: Agricultores de 1 a 10 hectáreas en el valle del Santa (espárrago, maíz, palta)\n- Necesidades y problemas: Suelos desgastados, costo alto de fertilizantes y poca asistencia técnica\n- Motivaciones de compra: Resultados visibles en campo, precio y acompañamiento técnico\n\n## Producto o servicio\n- Tipo: Producto\n- Nombre: Fertilizante orgánico foliar\n- Categoría: Fertilizantes\n- Descripción: Fertilizante líquido de origen orgánico para aplicación foliar.\n- Características o alcance: Presentación de 1 L y 20 L; a base de extractos vegetales y aminoácidos.\n- Beneficios: Complementa la nutrición del cultivo y favorece un suelo más sano.\n- Afirmaciones que deben evitarse: No indicar dosis sin asesoría técnica\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono de comunicación: Técnico y confiable\n- Estilo de redacción: Directo, con datos prácticos para el agricultor\n- Términos o promesas prohibidas: No prometer porcentajes de aumento de cosecha; no afirmar que reemplaza todo fertilizante químico",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1041,
+            "prompt_tokens": 832,
+            "completion_tokens": 206,
+            "created_at": "2026-12-25T21:47:45-05:00",
+            "updated_at": "2026-12-25T21:47:46-05:00",
+            "output": {
+                "generated_title": "Nutre tus cultivos con nuestro fertilizante orgánico foliar en el valle del Santa",
+                "content_body": "Mejora el rendimiento de tus cultivos de espárrago, maíz y palta cuidando la tierra. Nuestra asesoría en campo y entrega en chacra te acompañan en cada campaña. • Presentaciones prácticas de 1 L y 20 L para tu comodidad. • Formulado a base de extractos vegetales y aminoácidos para una absorción eficiente. • Complementa la nutrición de tu cultivo y favorece un suelo más sano. • Cuenta con el respaldo de AgroVerde Santa y nuestra asesoría en chacra.",
+                "call_to_action": "Llama o escribe para agendar una visita técnica",
+                "hashtags_or_keywords": "#AgroVerdeSanta #AbonoOrganico #SueloSano #AsesoriaEnChacra #AgriculturaAncash # ValleDelSanta"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-07",
+            "prompt_strategy": "baseline_generic",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Animar a las familias a revisar la computadora antes de las clases virtuales",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Publicaciones para redes sociales",
+                "catalog_item": {
+                    "name": "Mantenimiento preventivo de computadoras"
+                },
+                "instruction": "Animar a las familias a revisar la computadora antes de las clases virtuales"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe publicaciones para redes sociales para promocionar «Mantenimiento preventivo de computadoras». Animar a las familias a revisar la computadora antes de las clases virtuales.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1035,
+            "prompt_tokens": 116,
+            "completion_tokens": 147,
+            "created_at": "2026-12-25T21:47:50-05:00",
+            "updated_at": "2026-12-25T21:47:51-05:00",
+            "output": {
+                "generated_title": "¡Prepárate para las clases virtuales! Cuida la computadora de casa",
+                "content_body": "El ciclo escolar está por comenzar y nada debe interrumpir el aprendizaje de tus hijos. Un mantenimiento preventivo a tiempo evita lentitud, fallas inesperadas y dolores de cabeza. Asegura que su equipo funcione al 100% para que estudien sin interrupciones.",
+                "call_to_action": "¡Agenda una revisión hoy mismo y mantén sus clases en marcha!",
+                "hashtags_or_keywords": "#MantenimientoPreventivo #ClasesVirtuales #EducaciónEnCasa #SoporteTecnico #RegresoAClases"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-07",
+            "prompt_strategy": "structured_template",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Animar a las familias a revisar la computadora antes de las clases virtuales",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Publicaciones para redes sociales",
+                    "expected_structure": "Título/Gancho + Cuerpo persuasivo + Llamado a la acción + Hashtags"
+                },
+                "channel": {
+                    "name": "Instagram (Feed / Reels Copy)",
+                    "max_length_chars": 2200,
+                    "formatting_guidelines": "Gancho inicial en primera línea, beneficios en viñetas breves, llamado a la acción y 5 a 8 hashtags relevantes."
+                },
+                "catalog_item": {
+                    "name": "Mantenimiento preventivo de computadoras"
+                },
+                "tone": "Profesional y cercano",
+                "instruction": "Animar a las familias a revisar la computadora antes de las clases virtuales"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Publicaciones para redes sociales\n- Descripción: Piezas dinámicas para redes sociales adaptadas al canal y público objetivo.\n- Estructura esperada: Título/Gancho + Cuerpo persuasivo + Llamado a la acción + Hashtags\n- Objetivo o instrucción del usuario: Animar a las familias a revisar la computadora antes de las clases virtuales\n\n## Canal de publicación\n- Canal: Instagram (Feed / Reels Copy)\n- Longitud máxima sugerida: 2200 caracteres\n- Reglas de formato: Gancho inicial en primera línea, beneficios en viñetas breves, llamado a la acción y 5 a 8 hashtags relevantes.\n\n## Producto o servicio\n- Nombre: Mantenimiento preventivo de computadoras\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono: Profesional y cercano",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1087,
+            "prompt_tokens": 377,
+            "completion_tokens": 189,
+            "created_at": "2026-12-25T21:47:55-05:00",
+            "updated_at": "2026-12-25T21:47:56-05:00",
+            "output": {
+                "generated_title": "¿Tu computadora está lista para las clases virtuales de tus hijos?",
+                "content_body": "Evita sorpresas de último minuto y asegura un rendimiento óptimo en casa. Con nuestro servicio de mantenimiento preventivo, tu equipo funcionará rápido y sin interrupciones.\n\nBeneficios para tu tranquilidad:\n• Mayor velocidad al abrir programas educativos.\n• Limpieza interna de polvo para evitar recalentamientos.\n• Optimización del sistema para videollamadas fluidas.\n• Diagnóstico completo de componentes.",
+                "call_to_action": "Escríbenos por mensaje directo y agenda el mantenimiento de tu computadora hoy mismo.",
+                "hashtags_or_keywords": "#ClasesVirtuales #MantenimientoDePc #SoporteTecnicoPeru #ComputadorasSeguras #EstudiantesPeru #TecnologiaEnCasa #PadresDeFamilia"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-07",
+            "prompt_strategy": "contextualized_pyme",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Animar a las familias a revisar la computadora antes de las clases virtuales",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Publicaciones para redes sociales",
+                    "expected_structure": "Título/Gancho + Cuerpo persuasivo + Llamado a la acción + Hashtags"
+                },
+                "channel": {
+                    "name": "Instagram (Feed / Reels Copy)",
+                    "max_length_chars": 2200,
+                    "formatting_guidelines": "Gancho inicial en primera línea, beneficios en viñetas breves, llamado a la acción y 5 a 8 hashtags relevantes."
+                },
+                "company": {
+                    "Nombre": "TecnoBarrio",
+                    "Actividad económica": "Mantenimiento de computadoras",
+                    "Descripción del negocio": "Negocio de soporte técnico que ofrece mantenimiento preventivo y correctivo de computadoras a pequeños comercios y hogares de la zona.",
+                    "Propuesta de valor": "Atención en el mismo día, visita al local del cliente y explicación clara del trabajo realizado.",
+                    "Ubicación": "Chimbote, Áncash"
+                },
+                "brand": {
+                    "Tono de comunicación": "Cercano y profesional",
+                    "Estilo de redacción": "Claro y educativo, orientado a beneficios",
+                    "Términos o promesas prohibidas": "No prometer que el equipo nunca fallará; no ofrecer garantías ni descuentos",
+                    "Valores de marca": "Confianza, puntualidad y transparencia",
+                    "Términos clave a priorizar": "mantenimiento preventivo, tu equipo al día",
+                    "Estilo habitual de llamado a la acción": "Escríbenos por WhatsApp"
+                },
+                "audience": {
+                    "Segmento": "Hogares con estudiantes",
+                    "Tipo de cliente": "B2C",
+                    "Perfil": "Familias con hijos en colegio o universidad",
+                    "Necesidades y problemas": "Computadoras lentas para tareas y clases virtuales",
+                    "Motivaciones de compra": "Confianza y explicación clara del servicio"
+                },
+                "catalog_item": {
+                    "Tipo": "Servicio",
+                    "Nombre": "Mantenimiento preventivo de computadoras",
+                    "Categoría": "Mantenimiento",
+                    "Descripción": "Limpieza interna y revisión básica del equipo en el local del cliente.",
+                    "Características o alcance": "Limpieza de polvo, cambio de pasta térmica, revisión de ventiladores y del disco.",
+                    "Beneficios": "Ayuda a prevenir fallas por acumulación de polvo.",
+                    "Afirmaciones que deben evitarse": "No garantizar que el equipo no volverá a fallar"
+                },
+                "campaign": [],
+                "instruction": "Animar a las familias a revisar la computadora antes de las clases virtuales"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Usa únicamente los datos del contexto proporcionado; si un dato no figura, no lo supongas.\n- Respeta el tono y el estilo de la marca, y nunca uses los términos o promesas prohibidas.\n- Menciona el precio solo si aparece como «Precio referencial».\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Publicaciones para redes sociales\n- Descripción: Piezas dinámicas para redes sociales adaptadas al canal y público objetivo.\n- Estructura esperada: Título/Gancho + Cuerpo persuasivo + Llamado a la acción + Hashtags\n- Objetivo o instrucción del usuario: Animar a las familias a revisar la computadora antes de las clases virtuales\n\n## Canal de publicación\n- Canal: Instagram (Feed / Reels Copy)\n- Longitud máxima sugerida: 2200 caracteres\n- Reglas de formato: Gancho inicial en primera línea, beneficios en viñetas breves, llamado a la acción y 5 a 8 hashtags relevantes.\n\n## Empresa\n- Nombre: TecnoBarrio\n- Actividad económica: Mantenimiento de computadoras\n- Descripción del negocio: Negocio de soporte técnico que ofrece mantenimiento preventivo y correctivo de computadoras a pequeños comercios y hogares de la zona.\n- Propuesta de valor: Atención en el mismo día, visita al local del cliente y explicación clara del trabajo realizado.\n- Ubicación: Chimbote, Áncash\n\n## Identidad de marca\n- Valores de marca: Confianza, puntualidad y transparencia\n- Términos clave a priorizar: mantenimiento preventivo, tu equipo al día\n- Estilo habitual de llamado a la acción: Escríbenos por WhatsApp\n\n## Público objetivo\n- Segmento: Hogares con estudiantes\n- Tipo de cliente: B2C\n- Perfil: Familias con hijos en colegio o universidad\n- Necesidades y problemas: Computadoras lentas para tareas y clases virtuales\n- Motivaciones de compra: Confianza y explicación clara del servicio\n\n## Producto o servicio\n- Tipo: Servicio\n- Nombre: Mantenimiento preventivo de computadoras\n- Categoría: Mantenimiento\n- Descripción: Limpieza interna y revisión básica del equipo en el local del cliente.\n- Características o alcance: Limpieza de polvo, cambio de pasta térmica, revisión de ventiladores y del disco.\n- Beneficios: Ayuda a prevenir fallas por acumulación de polvo.\n- Afirmaciones que deben evitarse: No garantizar que el equipo no volverá a fallar\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono de comunicación: Cercano y profesional\n- Estilo de redacción: Claro y educativo, orientado a beneficios\n- Términos o promesas prohibidas: No prometer que el equipo nunca fallará; no ofrecer garantías ni descuentos",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1076,
+            "prompt_tokens": 789,
+            "completion_tokens": 188,
+            "created_at": "2026-12-25T21:48:00-05:00",
+            "updated_at": "2026-12-25T21:48:01-05:00",
+            "output": {
+                "generated_title": "¿Tu computadora está lista para las clases virtuales?",
+                "content_body": "Evita sorpresas de último minuto y mantén tu equipo al día con nuestro servicio de mantenimiento preventivo. Llegamos hasta tu hogar en Chimbote para revisar tu computadora el mismo día, explicándote cada paso del proceso con total transparencia. Beneficios de nuestro servicio: - Limpieza interna para retirar la acumulación de polvo. - Cambio de pasta térmica y revisión de ventiladores. - Verificación del estado del disco para mayor fluidez en las tareas de tus hijos.",
+                "call_to_action": "Escríbenos por WhatsApp para coordinar la visita a tu domicilio.",
+                "hashtags_or_keywords": "#TecnoBarrio #MantenimientoPreventivo #TuEquipoAlDia #SoporteTecnico #Chimbote #ClasesVirtuales #Hogar"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-08",
+            "prompt_strategy": "baseline_generic",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Conseguir que bodegas y librerías consulten por equipos lentos",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Anuncios publicitarios",
+                "catalog_item": {
+                    "name": "Formateo e instalación de programas"
+                },
+                "instruction": "Conseguir que bodegas y librerías consulten por equipos lentos"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe anuncios publicitarios para promocionar «Formateo e instalación de programas». Conseguir que bodegas y librerías consulten por equipos lentos.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 892,
+            "prompt_tokens": 116,
+            "completion_tokens": 129,
+            "created_at": "2026-12-25T21:48:05-05:00",
+            "updated_at": "2026-12-25T21:48:06-05:00",
+            "output": {
+                "generated_title": "¿Tu computadora de la bodega o librería está muy lenta?",
+                "content_body": "Un equipo lento frena tus ventas, atrasa la facturación y genera largas filas. Deja que tus herramientas trabajen rápido otra vez con nuestro servicio profesional de formateo e instalación de programas esenciales para tu negocio.",
+                "call_to_action": "Escríbenos hoy mismo y dale una nueva velocidad a tu emprendimiento.",
+                "hashtags_or_keywords": "#FormateoDePCs #Bodegas #Librerias #SoporteTecnico #EmprendedorRapido"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-08",
+            "prompt_strategy": "structured_template",
+            "status": "failed",
+            "error_message": "Se alcanzó el límite de solicitudes de la API de Gemini. Intenta nuevamente en unos minutos. Detalle: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+            "user_instruction": "Conseguir que bodegas y librerías consulten por equipos lentos",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Anuncios publicitarios",
+                    "expected_structure": "Titular principal + Texto primario + Descripción corta + Botón CTA"
+                },
+                "channel": {
+                    "name": "Facebook Comercial",
+                    "max_length_chars": 1500,
+                    "formatting_guidelines": "Tono conversacional y cercano, enfoque en beneficios prácticos, enlace o contacto directo por mensaje."
+                },
+                "catalog_item": {
+                    "name": "Formateo e instalación de programas"
+                },
+                "tone": "Profesional y cercano",
+                "instruction": "Conseguir que bodegas y librerías consulten por equipos lentos"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Anuncios publicitarios\n- Descripción: Textos cortos de alta conversión para pauta digital en buscadores o redes sociales.\n- Estructura esperada: Titular principal + Texto primario + Descripción corta + Botón CTA\n- Objetivo o instrucción del usuario: Conseguir que bodegas y librerías consulten por equipos lentos\n\n## Canal de publicación\n- Canal: Facebook Comercial\n- Longitud máxima sugerida: 1500 caracteres\n- Reglas de formato: Tono conversacional y cercano, enfoque en beneficios prácticos, enlace o contacto directo por mensaje.\n\n## Producto o servicio\n- Nombre: Formateo e instalación de programas\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono: Profesional y cercano",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 100,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "created_at": "2026-12-25T21:48:10-05:00",
+            "updated_at": "2026-12-25T21:48:10-05:00",
+            "output": null
+        },
+        {
+            "experiment_case_code": "CASO-08",
+            "prompt_strategy": "contextualized_pyme",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Conseguir que bodegas y librerías consulten por equipos lentos",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Anuncios publicitarios",
+                    "expected_structure": "Titular principal + Texto primario + Descripción corta + Botón CTA"
+                },
+                "channel": {
+                    "name": "Facebook Comercial",
+                    "max_length_chars": 1500,
+                    "formatting_guidelines": "Tono conversacional y cercano, enfoque en beneficios prácticos, enlace o contacto directo por mensaje."
+                },
+                "company": {
+                    "Nombre": "TecnoBarrio",
+                    "Actividad económica": "Mantenimiento de computadoras",
+                    "Descripción del negocio": "Negocio de soporte técnico que ofrece mantenimiento preventivo y correctivo de computadoras a pequeños comercios y hogares de la zona.",
+                    "Propuesta de valor": "Atención en el mismo día, visita al local del cliente y explicación clara del trabajo realizado.",
+                    "Ubicación": "Chimbote, Áncash"
+                },
+                "brand": {
+                    "Tono de comunicación": "Cercano y profesional",
+                    "Estilo de redacción": "Claro y educativo, orientado a beneficios",
+                    "Términos o promesas prohibidas": "No prometer que el equipo nunca fallará; no ofrecer garantías ni descuentos",
+                    "Valores de marca": "Confianza, puntualidad y transparencia",
+                    "Términos clave a priorizar": "mantenimiento preventivo, tu equipo al día",
+                    "Estilo habitual de llamado a la acción": "Escríbenos por WhatsApp"
+                },
+                "audience": {
+                    "Segmento": "Pequeños negocios de la zona",
+                    "Tipo de cliente": "B2B",
+                    "Perfil": "Bodegas, librerías y cabinas de Chimbote con 1 a 5 computadoras",
+                    "Necesidades y problemas": "Fallas por acumulación de polvo, equipos lentos y ventas perdidas cuando la computadora se detiene",
+                    "Motivaciones de compra": "Rapidez de atención y precio accesible"
+                },
+                "catalog_item": {
+                    "Tipo": "Servicio",
+                    "Nombre": "Formateo e instalación de programas",
+                    "Categoría": "Software",
+                    "Descripción": "Reinstalación del sistema operativo y de los programas de uso diario.",
+                    "Características o alcance": "Respaldo de archivos, instalación del sistema, ofimática y antivirus.",
+                    "Beneficios": "Equipo más rápido para estudiar y trabajar.",
+                    "Precio referencial": "Desde S/ 50 (referencial)"
+                },
+                "campaign": [],
+                "instruction": "Conseguir que bodegas y librerías consulten por equipos lentos"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Usa únicamente los datos del contexto proporcionado; si un dato no figura, no lo supongas.\n- Respeta el tono y el estilo de la marca, y nunca uses los términos o promesas prohibidas.\n- Menciona el precio solo si aparece como «Precio referencial».\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Anuncios publicitarios\n- Descripción: Textos cortos de alta conversión para pauta digital en buscadores o redes sociales.\n- Estructura esperada: Titular principal + Texto primario + Descripción corta + Botón CTA\n- Objetivo o instrucción del usuario: Conseguir que bodegas y librerías consulten por equipos lentos\n\n## Canal de publicación\n- Canal: Facebook Comercial\n- Longitud máxima sugerida: 1500 caracteres\n- Reglas de formato: Tono conversacional y cercano, enfoque en beneficios prácticos, enlace o contacto directo por mensaje.\n\n## Empresa\n- Nombre: TecnoBarrio\n- Actividad económica: Mantenimiento de computadoras\n- Descripción del negocio: Negocio de soporte técnico que ofrece mantenimiento preventivo y correctivo de computadoras a pequeños comercios y hogares de la zona.\n- Propuesta de valor: Atención en el mismo día, visita al local del cliente y explicación clara del trabajo realizado.\n- Ubicación: Chimbote, Áncash\n\n## Identidad de marca\n- Valores de marca: Confianza, puntualidad y transparencia\n- Términos clave a priorizar: mantenimiento preventivo, tu equipo al día\n- Estilo habitual de llamado a la acción: Escríbenos por WhatsApp\n\n## Público objetivo\n- Segmento: Pequeños negocios de la zona\n- Tipo de cliente: B2B\n- Perfil: Bodegas, librerías y cabinas de Chimbote con 1 a 5 computadoras\n- Necesidades y problemas: Fallas por acumulación de polvo, equipos lentos y ventas perdidas cuando la computadora se detiene\n- Motivaciones de compra: Rapidez de atención y precio accesible\n\n## Producto o servicio\n- Tipo: Servicio\n- Nombre: Formateo e instalación de programas\n- Categoría: Software\n- Descripción: Reinstalación del sistema operativo y de los programas de uso diario.\n- Características o alcance: Respaldo de archivos, instalación del sistema, ofimática y antivirus.\n- Beneficios: Equipo más rápido para estudiar y trabajar.\n- Precio referencial: Desde S/ 50 (referencial)\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono de comunicación: Cercano y profesional\n- Estilo de redacción: Claro y educativo, orientado a beneficios\n- Términos o promesas prohibidas: No prometer que el equipo nunca fallará; no ofrecer garantías ni descuentos",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1114,
+            "prompt_tokens": 789,
+            "completion_tokens": 230,
+            "created_at": "2026-12-25T21:48:14-05:00",
+            "updated_at": "2026-12-25T21:48:15-05:00",
+            "output": {
+                "generated_title": "¿Tu bodega o librería sufre por equipos lentos?",
+                "content_body": "En TecnoBarrio sabemos que cuando la computadora se detiene, pierdes tiempo y ventas en tu negocio. Por eso, te ayudamos a tener tu equipo al día con nuestro servicio de formateo e instalación de programas, ideal para negocios de Chimbote con 1 a 5 computadoras. Nos encargamos del respaldo de archivos, instalación del sistema operativo, programas de ofimática y antivirus para que tu computadora funcione más rápido al estudiar y trabajar. Disfruta de la comodidad de nuestra visita a tu local en Chimbote con atención en el mismo día y una explicación clara de todo el trabajo realizado, con la confianza y puntualidad que nos caracteriza. Precio referencial: Desde S/ 50.",
+                "call_to_action": "Escríbenos por WhatsApp",
+                "hashtags_or_keywords": "#TecnoBarrio #MantenimientoPreventivo #TuEquipoAlDia #SoporteTecnicoChimbote #NegociosChimbote"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-09",
+            "prompt_strategy": "baseline_generic",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Explicar en la página web qué incluye el servicio",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Descripciones de servicios",
+                "catalog_item": {
+                    "name": "Formateo e instalación de programas"
+                },
+                "instruction": "Explicar en la página web qué incluye el servicio"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe descripciones de servicios para promocionar «Formateo e instalación de programas». Explicar en la página web qué incluye el servicio.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 990,
+            "prompt_tokens": 112,
+            "completion_tokens": 149,
+            "created_at": "2026-12-25T21:48:19-05:00",
+            "updated_at": "2026-12-25T21:48:20-05:00",
+            "output": {
+                "generated_title": "Servicio Profesional de Formateo e Instalación de Programas",
+                "content_body": "Devuelve la velocidad y el rendimiento óptimo a tu computadora con nuestro servicio integral. Nuestro paquete incluye respaldo de información importante, instalación limpia del sistema operativo de tu preferencia, controladores actualizados y la instalación de programas esenciales como paquetería de oficina, navegadores, reproductores multimedia y antivirus.",
+                "call_to_action": "¡Contáctanos hoy mismo y agenda tu cita para dejar tu equipo como nuevo!",
+                "hashtags_or_keywords": "#FormateoDePCs #ReparacionDeComputadoras #SoporteTecnico #InstalacionDeProgramas"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-09",
+            "prompt_strategy": "structured_template",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Explicar en la página web qué incluye el servicio",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Descripciones de servicios",
+                    "expected_structure": "Título del servicio + Problema que resuelve + Alcance/Metodología + Beneficios + CTA"
+                },
+                "channel": {
+                    "name": "Página Web / Landing Page",
+                    "max_length_chars": 5000,
+                    "formatting_guidelines": "Estructura jerárquica con H1 persuasivo, subtítulo de propuesta de valor, bloques de beneficios, prueba social y CTA."
+                },
+                "catalog_item": {
+                    "name": "Formateo e instalación de programas"
+                },
+                "tone": "Profesional y cercano",
+                "instruction": "Explicar en la página web qué incluye el servicio"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Descripciones de servicios\n- Descripción: Presentación detallada de servicios profesionales o técnicos ofrecidos por la PYME.\n- Estructura esperada: Título del servicio + Problema que resuelve + Alcance/Metodología + Beneficios + CTA\n- Objetivo o instrucción del usuario: Explicar en la página web qué incluye el servicio\n\n## Canal de publicación\n- Canal: Página Web / Landing Page\n- Longitud máxima sugerida: 5000 caracteres\n- Reglas de formato: Estructura jerárquica con H1 persuasivo, subtítulo de propuesta de valor, bloques de beneficios, prueba social y CTA.\n\n## Producto o servicio\n- Nombre: Formateo e instalación de programas\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono: Profesional y cercano",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1429,
+            "prompt_tokens": 375,
+            "completion_tokens": 287,
+            "created_at": "2026-12-25T21:48:24-05:00",
+            "updated_at": "2026-12-25T21:48:26-05:00",
+            "output": {
+                "generated_title": "Servicio Profesional de Formateo e Instalación de Programas en Lima",
+                "content_body": "¿Tu computadora está lenta, se cuelga a cada rato o te sale la temida pantalla azul? Entendemos lo frustrante que es trabajar o estudiar con un equipo que no responde cuando más lo necesitas. Nuestro servicio especializado de formateo e instalación de programas devuelve la velocidad y eficiencia que tu equipo tenía al salir de fábrica. Trabajamos bajo una metodología segura y ordenada: primero realizamos un respaldo completo de tus archivos importantes, luego limpiamos profundamente el sistema operativo eliminando cualquier rastro de virus o software malicioso, y finalmente instalamos las últimas actualizaciones y los programas esenciales que utilizas en tu día a día, como paquete de oficina, navegadores, antivirus y herramientas específicas según tus requerimientos. Todo esto con la tranquilidad de dejar tu dispositivo en manos expertas. Disfruta de un equipo rápido, seguro y optimizado para maximizar tu productividad, con la confianza de un servicio técnico transparente y cercano que te acompaña paso a paso.",
+                "call_to_action": "Escríbenos por WhatsApp y agenda la optimización de tu computadora hoy mismo.",
+                "hashtags_or_keywords": "#SoporteTecnico #FormateoDePC #ReparacionDeLaptops #LimaPerú #TecnologiaSegura"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-09",
+            "prompt_strategy": "contextualized_pyme",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Explicar en la página web qué incluye el servicio",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Descripciones de servicios",
+                    "expected_structure": "Título del servicio + Problema que resuelve + Alcance/Metodología + Beneficios + CTA"
+                },
+                "channel": {
+                    "name": "Página Web / Landing Page",
+                    "max_length_chars": 5000,
+                    "formatting_guidelines": "Estructura jerárquica con H1 persuasivo, subtítulo de propuesta de valor, bloques de beneficios, prueba social y CTA."
+                },
+                "company": {
+                    "Nombre": "TecnoBarrio",
+                    "Actividad económica": "Mantenimiento de computadoras",
+                    "Descripción del negocio": "Negocio de soporte técnico que ofrece mantenimiento preventivo y correctivo de computadoras a pequeños comercios y hogares de la zona.",
+                    "Propuesta de valor": "Atención en el mismo día, visita al local del cliente y explicación clara del trabajo realizado.",
+                    "Ubicación": "Chimbote, Áncash"
+                },
+                "brand": {
+                    "Tono de comunicación": "Cercano y profesional",
+                    "Estilo de redacción": "Claro y educativo, orientado a beneficios",
+                    "Términos o promesas prohibidas": "No prometer que el equipo nunca fallará; no ofrecer garantías ni descuentos",
+                    "Valores de marca": "Confianza, puntualidad y transparencia",
+                    "Términos clave a priorizar": "mantenimiento preventivo, tu equipo al día",
+                    "Estilo habitual de llamado a la acción": "Escríbenos por WhatsApp"
+                },
+                "audience": {
+                    "Segmento": "Hogares con estudiantes",
+                    "Tipo de cliente": "B2C",
+                    "Perfil": "Familias con hijos en colegio o universidad",
+                    "Necesidades y problemas": "Computadoras lentas para tareas y clases virtuales",
+                    "Motivaciones de compra": "Confianza y explicación clara del servicio"
+                },
+                "catalog_item": {
+                    "Tipo": "Servicio",
+                    "Nombre": "Formateo e instalación de programas",
+                    "Categoría": "Software",
+                    "Descripción": "Reinstalación del sistema operativo y de los programas de uso diario.",
+                    "Características o alcance": "Respaldo de archivos, instalación del sistema, ofimática y antivirus.",
+                    "Beneficios": "Equipo más rápido para estudiar y trabajar.",
+                    "Precio referencial": "Desde S/ 50 (referencial)"
+                },
+                "campaign": [],
+                "instruction": "Explicar en la página web qué incluye el servicio"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Usa únicamente los datos del contexto proporcionado; si un dato no figura, no lo supongas.\n- Respeta el tono y el estilo de la marca, y nunca uses los términos o promesas prohibidas.\n- Menciona el precio solo si aparece como «Precio referencial».\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Descripciones de servicios\n- Descripción: Presentación detallada de servicios profesionales o técnicos ofrecidos por la PYME.\n- Estructura esperada: Título del servicio + Problema que resuelve + Alcance/Metodología + Beneficios + CTA\n- Objetivo o instrucción del usuario: Explicar en la página web qué incluye el servicio\n\n## Canal de publicación\n- Canal: Página Web / Landing Page\n- Longitud máxima sugerida: 5000 caracteres\n- Reglas de formato: Estructura jerárquica con H1 persuasivo, subtítulo de propuesta de valor, bloques de beneficios, prueba social y CTA.\n\n## Empresa\n- Nombre: TecnoBarrio\n- Actividad económica: Mantenimiento de computadoras\n- Descripción del negocio: Negocio de soporte técnico que ofrece mantenimiento preventivo y correctivo de computadoras a pequeños comercios y hogares de la zona.\n- Propuesta de valor: Atención en el mismo día, visita al local del cliente y explicación clara del trabajo realizado.\n- Ubicación: Chimbote, Áncash\n\n## Identidad de marca\n- Valores de marca: Confianza, puntualidad y transparencia\n- Términos clave a priorizar: mantenimiento preventivo, tu equipo al día\n- Estilo habitual de llamado a la acción: Escríbenos por WhatsApp\n\n## Público objetivo\n- Segmento: Hogares con estudiantes\n- Tipo de cliente: B2C\n- Perfil: Familias con hijos en colegio o universidad\n- Necesidades y problemas: Computadoras lentas para tareas y clases virtuales\n- Motivaciones de compra: Confianza y explicación clara del servicio\n\n## Producto o servicio\n- Tipo: Servicio\n- Nombre: Formateo e instalación de programas\n- Categoría: Software\n- Descripción: Reinstalación del sistema operativo y de los programas de uso diario.\n- Características o alcance: Respaldo de archivos, instalación del sistema, ofimática y antivirus.\n- Beneficios: Equipo más rápido para estudiar y trabajar.\n- Precio referencial: Desde S/ 50 (referencial)\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono de comunicación: Cercano y profesional\n- Estilo de redacción: Claro y educativo, orientado a beneficios\n- Términos o promesas prohibidas: No prometer que el equipo nunca fallará; no ofrecer garantías ni descuentos",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1041,
+            "prompt_tokens": 774,
+            "completion_tokens": 281,
+            "created_at": "2026-12-25T21:48:30-05:00",
+            "updated_at": "2026-12-25T21:48:31-05:00",
+            "output": {
+                "generated_title": "Formateo e instalación de programas",
+                "content_body": "Si las computadoras en casa están lentas y dificultan las tareas escolares o las clases virtuales, en TecnoBarrio te ayudamos a tener tu equipo al día. Brindamos soporte técnico especializado para pequeños comercios y hogares en Chimbote, Áncash. Nuestro servicio de formateo e instalación de programas consiste en la reinstalación del sistema operativo y de los programas de uso diario para que tu equipo vuelva a funcionar con fluidez. El alcance de nuestro trabajo incluye el respaldo seguro de tus archivos, la instalación del sistema operativo, programas de ofimática y antivirus. Con esto logramos que obtengas un equipo más rápido para estudiar y trabajar. Trabajamos con puntualidad y transparencia, acudiendo directamente al local del cliente o a tu hogar para atenderte en el mismo día. Además, nos caracterizamos por darte una explicación clara del trabajo realizado para que sepas exactamente qué mejoras se aplicaron en tu computadora. Precio referencial: Desde S/ 50 (referencial).",
+                "call_to_action": "Escríbenos por WhatsApp",
+                "hashtags_or_keywords": "#TecnoBarrio #MantenimientoPreventivo #TuEquipoAlDia #SoporteTecnico #Chimbote"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-10",
+            "prompt_strategy": "baseline_generic",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Presentar la asesoría a productores que aún no son clientes",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Correos comerciales",
+                "catalog_item": {
+                    "name": "Asesoría técnica en chacra"
+                },
+                "instruction": "Presentar la asesoría a productores que aún no son clientes"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe correos comerciales para promocionar «Asesoría técnica en chacra». Presentar la asesoría a productores que aún no son clientes.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 980,
+            "prompt_tokens": 112,
+            "completion_tokens": 186,
+            "created_at": "2026-12-25T21:48:35-05:00",
+            "updated_at": "2026-12-25T21:48:36-05:00",
+            "output": {
+                "generated_title": "Optimiza el rendimiento de tu chacra con nuestra asesoría técnica especializada",
+                "content_body": "Estimado productor, sabemos que cada campaña agrícola presenta nuevos desafíos y que maximizar la producción es clave para la rentabilidad de su negocio. En nuestra asesoría técnica en chacra, analizamos el suelo, el manejo de cultivos y la sanidad vegetal para ofrecerle soluciones a la medida de sus necesidades. Queremos ayudarle a reducir costos operativos y aumentar su cosecha con el respaldo de profesionales con amplia experiencia en el sector.",
+                "call_to_action": "Responda a este correo o contáctenos hoy mismo para agendar una visita diagnóstica gratuita a su chacra.",
+                "hashtags_or_keywords": "#AsesoriaAgricola #ProduccionAgricola #MejoraTuChacra #AgriculturaEficaz"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-10",
+            "prompt_strategy": "structured_template",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Presentar la asesoría a productores que aún no son clientes",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Correos comerciales",
+                    "expected_structure": "Asunto + Preheader + Saludo + Cuerpo comercial + Cierre con CTA"
+                },
+                "channel": {
+                    "name": "Correo Comercial (Email)",
+                    "max_length_chars": 4000,
+                    "formatting_guidelines": "Línea de asunto atractiva, saludo personalizado, problema, solución, propuesta de valor y CTA único."
+                },
+                "catalog_item": {
+                    "name": "Asesoría técnica en chacra"
+                },
+                "tone": "Profesional y cercano",
+                "instruction": "Presentar la asesoría a productores que aún no son clientes"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Correos comerciales\n- Descripción: Secuencias o correos de prospección, promoción y fidelización de clientes.\n- Estructura esperada: Asunto + Preheader + Saludo + Cuerpo comercial + Cierre con CTA\n- Objetivo o instrucción del usuario: Presentar la asesoría a productores que aún no son clientes\n\n## Canal de publicación\n- Canal: Correo Comercial (Email)\n- Longitud máxima sugerida: 4000 caracteres\n- Reglas de formato: Línea de asunto atractiva, saludo personalizado, problema, solución, propuesta de valor y CTA único.\n\n## Producto o servicio\n- Nombre: Asesoría técnica en chacra\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono: Profesional y cercano",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1233,
+            "prompt_tokens": 364,
+            "completion_tokens": 218,
+            "created_at": "2026-12-25T21:48:40-05:00",
+            "updated_at": "2026-12-25T21:48:41-05:00",
+            "output": {
+                "generated_title": "Optimiza tu cosecha esta temporada con asesoría técnica especializada en tu chacra",
+                "content_body": "Hola estimado productor. Sabemos que el trabajo diario en el campo requiere esfuerzo constante y que cada decisión cuenta para asegurar una buena producción. Muchas veces, enfrentar plagas, optimizar el riego o mejorar el rendimiento del suelo sin una guía especializada puede generar costos innecesarios y menor rentabilidad. Nuestra Asesoría técnica en chacra está diseñada para acompañarte directamente en tu terreno, brindándote soluciones prácticas y adaptadas a tu realidad agrícola. Trabajamos contigo para potenciar tus cultivos, prevenir problemas a tiempo y aprovechar al máximo el potencial de tu tierra, asegurando un respaldo profesional constante.",
+                "call_to_action": "Responde a este correo o escríbenos por WhatsApp para coordinar una visita y conversar sobre cómo podemos ayudar a tu producción.",
+                "hashtags_or_keywords": "#AgriculturaPeruana #AsesoriaTecnica #ProductoresLocales #MejoraTuCosecha"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-10",
+            "prompt_strategy": "contextualized_pyme",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Presentar la asesoría a productores que aún no son clientes",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Correos comerciales",
+                    "expected_structure": "Asunto + Preheader + Saludo + Cuerpo comercial + Cierre con CTA"
+                },
+                "channel": {
+                    "name": "Correo Comercial (Email)",
+                    "max_length_chars": 4000,
+                    "formatting_guidelines": "Línea de asunto atractiva, saludo personalizado, problema, solución, propuesta de valor y CTA único."
+                },
+                "company": {
+                    "Nombre": "AgroVerde Santa",
+                    "Actividad económica": "Agroindustria - insumos agrícolas",
+                    "Descripción del negocio": "Distribuidora de fertilizantes orgánicos y asesoría técnica para pequeños productores del valle del Santa.",
+                    "Propuesta de valor": "Insumos orgánicos con asesoría de campo incluida y entrega en chacra.",
+                    "Ubicación": "Valle del Santa, Áncash"
+                },
+                "brand": {
+                    "Tono de comunicación": "Técnico y confiable",
+                    "Estilo de redacción": "Directo, con datos prácticos para el agricultor",
+                    "Términos o promesas prohibidas": "No prometer porcentajes de aumento de cosecha; no afirmar que reemplaza todo fertilizante químico",
+                    "Valores de marca": "Sostenibilidad, cercanía con el productor y resultados en campo",
+                    "Términos clave a priorizar": "abono orgánico, suelo sano, asesoría en chacra",
+                    "Estilo habitual de llamado a la acción": "Llama o escribe para agendar una visita técnica"
+                },
+                "audience": {
+                    "Segmento": "Pequeños productores agrícolas",
+                    "Tipo de cliente": "B2C",
+                    "Perfil": "Agricultores de 1 a 10 hectáreas en el valle del Santa (espárrago, maíz, palta)",
+                    "Necesidades y problemas": "Suelos desgastados, costo alto de fertilizantes y poca asistencia técnica",
+                    "Motivaciones de compra": "Resultados visibles en campo, precio y acompañamiento técnico"
+                },
+                "catalog_item": {
+                    "Tipo": "Servicio",
+                    "Nombre": "Asesoría técnica en chacra",
+                    "Categoría": "Asesoría",
+                    "Descripción": "Visita de un técnico agrónomo para evaluar el suelo y el plan de fertilización.",
+                    "Características o alcance": "Diagnóstico visual del cultivo, toma de muestra de suelo y recomendaciones escritas.",
+                    "Beneficios": "Decisiones de fertilización mejor informadas."
+                },
+                "campaign": [],
+                "instruction": "Presentar la asesoría a productores que aún no son clientes"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Usa únicamente los datos del contexto proporcionado; si un dato no figura, no lo supongas.\n- Respeta el tono y el estilo de la marca, y nunca uses los términos o promesas prohibidas.\n- Menciona el precio solo si aparece como «Precio referencial».\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Correos comerciales\n- Descripción: Secuencias o correos de prospección, promoción y fidelización de clientes.\n- Estructura esperada: Asunto + Preheader + Saludo + Cuerpo comercial + Cierre con CTA\n- Objetivo o instrucción del usuario: Presentar la asesoría a productores que aún no son clientes\n\n## Canal de publicación\n- Canal: Correo Comercial (Email)\n- Longitud máxima sugerida: 4000 caracteres\n- Reglas de formato: Línea de asunto atractiva, saludo personalizado, problema, solución, propuesta de valor y CTA único.\n\n## Empresa\n- Nombre: AgroVerde Santa\n- Actividad económica: Agroindustria - insumos agrícolas\n- Descripción del negocio: Distribuidora de fertilizantes orgánicos y asesoría técnica para pequeños productores del valle del Santa.\n- Propuesta de valor: Insumos orgánicos con asesoría de campo incluida y entrega en chacra.\n- Ubicación: Valle del Santa, Áncash\n\n## Identidad de marca\n- Valores de marca: Sostenibilidad, cercanía con el productor y resultados en campo\n- Términos clave a priorizar: abono orgánico, suelo sano, asesoría en chacra\n- Estilo habitual de llamado a la acción: Llama o escribe para agendar una visita técnica\n\n## Público objetivo\n- Segmento: Pequeños productores agrícolas\n- Tipo de cliente: B2C\n- Perfil: Agricultores de 1 a 10 hectáreas en el valle del Santa (espárrago, maíz, palta)\n- Necesidades y problemas: Suelos desgastados, costo alto de fertilizantes y poca asistencia técnica\n- Motivaciones de compra: Resultados visibles en campo, precio y acompañamiento técnico\n\n## Producto o servicio\n- Tipo: Servicio\n- Nombre: Asesoría técnica en chacra\n- Categoría: Asesoría\n- Descripción: Visita de un técnico agrónomo para evaluar el suelo y el plan de fertilización.\n- Características o alcance: Diagnóstico visual del cultivo, toma de muestra de suelo y recomendaciones escritas.\n- Beneficios: Decisiones de fertilización mejor informadas.\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono de comunicación: Técnico y confiable\n- Estilo de redacción: Directo, con datos prácticos para el agricultor\n- Términos o promesas prohibidas: No prometer porcentajes de aumento de cosecha; no afirmar que reemplaza todo fertilizante químico",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1201,
+            "prompt_tokens": 799,
+            "completion_tokens": 202,
+            "created_at": "2026-12-25T21:48:45-05:00",
+            "updated_at": "2026-12-25T21:48:46-05:00",
+            "output": {
+                "generated_title": "Mejore el rendimiento de su cultivo con nuestra asesoría técnica en chacra",
+                "content_body": "Estimado productor, sabemos que mantener suelos sanos y reducir los costos de fertilización es fundamental para sus cultivos en el valle del Santa. Con nuestra asesoría en chacra, un técnico agrónomo realiza una visita para evaluar el estado actual de su terreno. Nuestro servicio incluye un diagnóstico visual del cultivo, toma de muestra de suelo y recomendaciones escritas para que tome decisiones mejor informadas sobre su plan de fertilización. Además, complemente su manejo agrícola utilizando nuestro abono orgánico y reciba todo con entrega directa en su chacra.",
+                "call_to_action": "Llama o escribe para agendar una visita técnica.",
+                "hashtags_or_keywords": "#AgroVerdeSanta #AsesoriaEnChacra #AbonoOrganico #SueloSano #AgriculturaValleDelSanta"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-11",
+            "prompt_strategy": "baseline_generic",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Invitar a los productores a consultar por las presentaciones del fertilizante",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Mensajes promocionales",
+                "catalog_item": {
+                    "name": "Fertilizante orgánico foliar"
+                },
+                "instruction": "Invitar a los productores a consultar por las presentaciones del fertilizante"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe mensajes promocionales para promocionar «Fertilizante orgánico foliar». Invitar a los productores a consultar por las presentaciones del fertilizante.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 972,
+            "prompt_tokens": 113,
+            "completion_tokens": 127,
+            "created_at": "2026-12-25T21:48:50-05:00",
+            "updated_at": "2026-12-25T21:48:51-05:00",
+            "output": {
+                "generated_title": "¡Maximiza tu cosecha con nuestro fertilizante orgánico foliar!",
+                "content_body": "Dale a tus cultivos la nutrición que necesitan de forma natural. Nuestro fertilizante orgánico foliar mejora la absorción de nutrientes, fortalece las plantas y aumenta la productividad de tu campo sin dañar el medio ambiente.",
+                "call_to_action": "Contáctanos hoy mismo y consulta por todas nuestras presentaciones disponibles.",
+                "hashtags_or_keywords": "#FertilizanteOrganico #AgriculturaSostenible #CultivosSanos #NutricionVegetal"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-11",
+            "prompt_strategy": "structured_template",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Invitar a los productores a consultar por las presentaciones del fertilizante",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Mensajes promocionales",
+                    "expected_structure": "Encabezado de oferta + Beneficio/Descuento + Vigencia + Llamada a la acción"
+                },
+                "channel": {
+                    "name": "WhatsApp Business / Difusión",
+                    "max_length_chars": 600,
+                    "formatting_guidelines": "Mensaje breve, directo, personalizado, con oferta clara y respuesta rápida."
+                },
+                "catalog_item": {
+                    "name": "Fertilizante orgánico foliar"
+                },
+                "tone": "Profesional y cercano",
+                "instruction": "Invitar a los productores a consultar por las presentaciones del fertilizante"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Mensajes promocionales\n- Descripción: Textos breves para ofertas de temporada, descuentos o lanzamientos.\n- Estructura esperada: Encabezado de oferta + Beneficio/Descuento + Vigencia + Llamada a la acción\n- Objetivo o instrucción del usuario: Invitar a los productores a consultar por las presentaciones del fertilizante\n\n## Canal de publicación\n- Canal: WhatsApp Business / Difusión\n- Longitud máxima sugerida: 600 caracteres\n- Reglas de formato: Mensaje breve, directo, personalizado, con oferta clara y respuesta rápida.\n\n## Producto o servicio\n- Nombre: Fertilizante orgánico foliar\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono: Profesional y cercano",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 852,
+            "prompt_tokens": 360,
+            "completion_tokens": 122,
+            "created_at": "2026-12-25T21:48:55-05:00",
+            "updated_at": "2026-12-25T21:48:56-05:00",
+            "output": {
+                "generated_title": "¡Potencia tus cultivos esta temporada!",
+                "content_body": "Hola, estimado productor. Te invitamos a conocer las diferentes presentaciones de nuestro fertilizante orgánico foliar, diseñado para mejorar el rendimiento y la nutrición de tus cosechas de manera natural y efectiva.",
+                "call_to_action": "Escríbenos al WhatsApp para brindarte asesoría y conocer la presentación ideal para tu campo.",
+                "hashtags_or_keywords": "#FertilizanteOrganico #AgriculturaPeruana #CultivosSanos #AgroPeru"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-11",
+            "prompt_strategy": "contextualized_pyme",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Invitar a los productores a consultar por las presentaciones del fertilizante",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Mensajes promocionales",
+                    "expected_structure": "Encabezado de oferta + Beneficio/Descuento + Vigencia + Llamada a la acción"
+                },
+                "channel": {
+                    "name": "WhatsApp Business / Difusión",
+                    "max_length_chars": 600,
+                    "formatting_guidelines": "Mensaje breve, directo, personalizado, con oferta clara y respuesta rápida."
+                },
+                "company": {
+                    "Nombre": "AgroVerde Santa",
+                    "Actividad económica": "Agroindustria - insumos agrícolas",
+                    "Descripción del negocio": "Distribuidora de fertilizantes orgánicos y asesoría técnica para pequeños productores del valle del Santa.",
+                    "Propuesta de valor": "Insumos orgánicos con asesoría de campo incluida y entrega en chacra.",
+                    "Ubicación": "Valle del Santa, Áncash"
+                },
+                "brand": {
+                    "Tono de comunicación": "Técnico y confiable",
+                    "Estilo de redacción": "Directo, con datos prácticos para el agricultor",
+                    "Términos o promesas prohibidas": "No prometer porcentajes de aumento de cosecha; no afirmar que reemplaza todo fertilizante químico",
+                    "Valores de marca": "Sostenibilidad, cercanía con el productor y resultados en campo",
+                    "Términos clave a priorizar": "abono orgánico, suelo sano, asesoría en chacra",
+                    "Estilo habitual de llamado a la acción": "Llama o escribe para agendar una visita técnica"
+                },
+                "audience": {
+                    "Segmento": "Pequeños productores agrícolas",
+                    "Tipo de cliente": "B2C",
+                    "Perfil": "Agricultores de 1 a 10 hectáreas en el valle del Santa (espárrago, maíz, palta)",
+                    "Necesidades y problemas": "Suelos desgastados, costo alto de fertilizantes y poca asistencia técnica",
+                    "Motivaciones de compra": "Resultados visibles en campo, precio y acompañamiento técnico"
+                },
+                "catalog_item": {
+                    "Tipo": "Producto",
+                    "Nombre": "Fertilizante orgánico foliar",
+                    "Categoría": "Fertilizantes",
+                    "Descripción": "Fertilizante líquido de origen orgánico para aplicación foliar.",
+                    "Características o alcance": "Presentación de 1 L y 20 L; a base de extractos vegetales y aminoácidos.",
+                    "Beneficios": "Complementa la nutrición del cultivo y favorece un suelo más sano.",
+                    "Afirmaciones que deben evitarse": "No indicar dosis sin asesoría técnica"
+                },
+                "campaign": [],
+                "instruction": "Invitar a los productores a consultar por las presentaciones del fertilizante"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Usa únicamente los datos del contexto proporcionado; si un dato no figura, no lo supongas.\n- Respeta el tono y el estilo de la marca, y nunca uses los términos o promesas prohibidas.\n- Menciona el precio solo si aparece como «Precio referencial».\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Mensajes promocionales\n- Descripción: Textos breves para ofertas de temporada, descuentos o lanzamientos.\n- Estructura esperada: Encabezado de oferta + Beneficio/Descuento + Vigencia + Llamada a la acción\n- Objetivo o instrucción del usuario: Invitar a los productores a consultar por las presentaciones del fertilizante\n\n## Canal de publicación\n- Canal: WhatsApp Business / Difusión\n- Longitud máxima sugerida: 600 caracteres\n- Reglas de formato: Mensaje breve, directo, personalizado, con oferta clara y respuesta rápida.\n\n## Empresa\n- Nombre: AgroVerde Santa\n- Actividad económica: Agroindustria - insumos agrícolas\n- Descripción del negocio: Distribuidora de fertilizantes orgánicos y asesoría técnica para pequeños productores del valle del Santa.\n- Propuesta de valor: Insumos orgánicos con asesoría de campo incluida y entrega en chacra.\n- Ubicación: Valle del Santa, Áncash\n\n## Identidad de marca\n- Valores de marca: Sostenibilidad, cercanía con el productor y resultados en campo\n- Términos clave a priorizar: abono orgánico, suelo sano, asesoría en chacra\n- Estilo habitual de llamado a la acción: Llama o escribe para agendar una visita técnica\n\n## Público objetivo\n- Segmento: Pequeños productores agrícolas\n- Tipo de cliente: B2C\n- Perfil: Agricultores de 1 a 10 hectáreas en el valle del Santa (espárrago, maíz, palta)\n- Necesidades y problemas: Suelos desgastados, costo alto de fertilizantes y poca asistencia técnica\n- Motivaciones de compra: Resultados visibles en campo, precio y acompañamiento técnico\n\n## Producto o servicio\n- Tipo: Producto\n- Nombre: Fertilizante orgánico foliar\n- Categoría: Fertilizantes\n- Descripción: Fertilizante líquido de origen orgánico para aplicación foliar.\n- Características o alcance: Presentación de 1 L y 20 L; a base de extractos vegetales y aminoácidos.\n- Beneficios: Complementa la nutrición del cultivo y favorece un suelo más sano.\n- Afirmaciones que deben evitarse: No indicar dosis sin asesoría técnica\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono de comunicación: Técnico y confiable\n- Estilo de redacción: Directo, con datos prácticos para el agricultor\n- Términos o promesas prohibidas: No prometer porcentajes de aumento de cosecha; no afirmar que reemplaza todo fertilizante químico",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 791,
+            "prompt_tokens": 819,
+            "completion_tokens": 148,
+            "created_at": "2026-12-25T21:49:00-05:00",
+            "updated_at": "2026-12-25T21:49:01-05:00",
+            "output": {
+                "generated_title": "Nutre tus cultivos con nuestro fertilizante orgánico foliar",
+                "content_body": "Estimado productor, mejora la nutrición de tus cultivos y logra un suelo sano con nuestro fertilizante orgánico foliar a base de extractos vegetales y aminoácidos. Contamos con presentaciones de 1 L y 20 L para que elijas la que mejor se adapte a tus necesidades en el valle del Santa.",
+                "call_to_action": "Llama o escribe para agendar una visita técnica",
+                "hashtags_or_keywords": "#AgroVerdeSanta #AbonoOrganico #SueloSano #AsesoriaEnChacra"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-12",
+            "prompt_strategy": "baseline_generic",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Explicar en la página web cómo es la visita técnica y qué recibe el productor",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Descripciones de servicios",
+                "catalog_item": {
+                    "name": "Asesoría técnica en chacra"
+                },
+                "instruction": "Explicar en la página web cómo es la visita técnica y qué recibe el productor"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe descripciones de servicios para promocionar «Asesoría técnica en chacra». Explicar en la página web cómo es la visita técnica y qué recibe el productor.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1195,
+            "prompt_tokens": 118,
+            "completion_tokens": 160,
+            "created_at": "2026-12-25T21:49:05-05:00",
+            "updated_at": "2026-12-25T21:49:06-05:00",
+            "output": {
+                "generated_title": "Asesoría Técnica en Chacra: Optimiza tu Producción",
+                "content_body": "Nuestra visita técnica en chacra comienza con un recorrido detallado por tus lotes para evaluar el estado de los cultivos y el suelo. Analizamos factores clave de manejo y sanidad. Al finalizar, el productor recibe un informe completo con diagnóstico preciso, recomendaciones prácticas y un plan de acción personalizado para maximizar el rendimiento y la rentabilidad de su campo.",
+                "call_to_action": "Solicita tu visita técnica hoy mismo y lleva tu producción al siguiente nivel.",
+                "hashtags_or_keywords": "#AsesoriaTecnica #ProduccionAgricola #VisitaEnChacra #Agronomia #GestionAgricola"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-12",
+            "prompt_strategy": "structured_template",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Explicar en la página web cómo es la visita técnica y qué recibe el productor",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Descripciones de servicios",
+                    "expected_structure": "Título del servicio + Problema que resuelve + Alcance/Metodología + Beneficios + CTA"
+                },
+                "channel": {
+                    "name": "Página Web / Landing Page",
+                    "max_length_chars": 5000,
+                    "formatting_guidelines": "Estructura jerárquica con H1 persuasivo, subtítulo de propuesta de valor, bloques de beneficios, prueba social y CTA."
+                },
+                "catalog_item": {
+                    "name": "Asesoría técnica en chacra"
+                },
+                "tone": "Profesional y cercano",
+                "instruction": "Explicar en la página web cómo es la visita técnica y qué recibe el productor"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Descripciones de servicios\n- Descripción: Presentación detallada de servicios profesionales o técnicos ofrecidos por la PYME.\n- Estructura esperada: Título del servicio + Problema que resuelve + Alcance/Metodología + Beneficios + CTA\n- Objetivo o instrucción del usuario: Explicar en la página web cómo es la visita técnica y qué recibe el productor\n\n## Canal de publicación\n- Canal: Página Web / Landing Page\n- Longitud máxima sugerida: 5000 caracteres\n- Reglas de formato: Estructura jerárquica con H1 persuasivo, subtítulo de propuesta de valor, bloques de beneficios, prueba social y CTA.\n\n## Producto o servicio\n- Nombre: Asesoría técnica en chacra\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono: Profesional y cercano",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1598,
+            "prompt_tokens": 381,
+            "completion_tokens": 332,
+            "created_at": "2026-12-25T21:49:10-05:00",
+            "updated_at": "2026-12-25T21:49:12-05:00",
+            "output": {
+                "generated_title": "Asesoría Técnica en Chacra: Impulsa el Rendimiento de tus Cultivos de Manera Segura y Rentable",
+                "content_body": "¿Te preocupa que plagas, enfermedades o una mala nutrición del suelo estén reduciendo tu cosecha y afectando tus ingresos? Como productores, sabemos que cada campaña es un reto y que tomar decisiones a tiempo marca la diferencia entre una buena cosecha y pérdidas innecesarias. Nuestra Asesoría Técnica en Chacra está diseñada para acompañarte directamente en tu terreno, brindándote soluciones prácticas y basadas en la realidad de tu campo. La visita técnica se realiza en tu propia parcela, donde nuestros especialistas realizan una evaluación detallada del estado actual de tus cultivos, la calidad del suelo y las condiciones del sistema de riego. Durante este recorrido, identificamos problemas específicos de manera temprana y analizamos los factores que pueden estar limitando tu productividad. Tras la evaluación, recibes una recomendación clara y un plan de acción paso a paso adaptado a tus recursos y objetivos. Esto incluye pautas precisas sobre manejo nutricional, control fitosanitario y optimización de labores agrícolas. Trabajar de la mano con profesionales te permite reducir costos al aplicar únicamente lo necesario, mejorar la calidad y el volumen de tu producción, y asegurar una mayor rentabilidad al comercializar tu cosecha.",
+                "call_to_action": "Solicita tu visita técnica hoy mismo y asegura el futuro de tu producción agrícola.",
+                "hashtags_or_keywords": "#AsesoriaAgricola #ProduccionLocal #AgriculturaSostenible #DesarrolloAgrario"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-12",
+            "prompt_strategy": "contextualized_pyme",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Explicar en la página web cómo es la visita técnica y qué recibe el productor",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Descripciones de servicios",
+                    "expected_structure": "Título del servicio + Problema que resuelve + Alcance/Metodología + Beneficios + CTA"
+                },
+                "channel": {
+                    "name": "Página Web / Landing Page",
+                    "max_length_chars": 5000,
+                    "formatting_guidelines": "Estructura jerárquica con H1 persuasivo, subtítulo de propuesta de valor, bloques de beneficios, prueba social y CTA."
+                },
+                "company": {
+                    "Nombre": "AgroVerde Santa",
+                    "Actividad económica": "Agroindustria - insumos agrícolas",
+                    "Descripción del negocio": "Distribuidora de fertilizantes orgánicos y asesoría técnica para pequeños productores del valle del Santa.",
+                    "Propuesta de valor": "Insumos orgánicos con asesoría de campo incluida y entrega en chacra.",
+                    "Ubicación": "Valle del Santa, Áncash"
+                },
+                "brand": {
+                    "Tono de comunicación": "Técnico y confiable",
+                    "Estilo de redacción": "Directo, con datos prácticos para el agricultor",
+                    "Términos o promesas prohibidas": "No prometer porcentajes de aumento de cosecha; no afirmar que reemplaza todo fertilizante químico",
+                    "Valores de marca": "Sostenibilidad, cercanía con el productor y resultados en campo",
+                    "Términos clave a priorizar": "abono orgánico, suelo sano, asesoría en chacra",
+                    "Estilo habitual de llamado a la acción": "Llama o escribe para agendar una visita técnica"
+                },
+                "audience": {
+                    "Segmento": "Pequeños productores agrícolas",
+                    "Tipo de cliente": "B2C",
+                    "Perfil": "Agricultores de 1 a 10 hectáreas en el valle del Santa (espárrago, maíz, palta)",
+                    "Necesidades y problemas": "Suelos desgastados, costo alto de fertilizantes y poca asistencia técnica",
+                    "Motivaciones de compra": "Resultados visibles en campo, precio y acompañamiento técnico"
+                },
+                "catalog_item": {
+                    "Tipo": "Servicio",
+                    "Nombre": "Asesoría técnica en chacra",
+                    "Categoría": "Asesoría",
+                    "Descripción": "Visita de un técnico agrónomo para evaluar el suelo y el plan de fertilización.",
+                    "Características o alcance": "Diagnóstico visual del cultivo, toma de muestra de suelo y recomendaciones escritas.",
+                    "Beneficios": "Decisiones de fertilización mejor informadas."
+                },
+                "campaign": [],
+                "instruction": "Explicar en la página web cómo es la visita técnica y qué recibe el productor"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Usa únicamente los datos del contexto proporcionado; si un dato no figura, no lo supongas.\n- Respeta el tono y el estilo de la marca, y nunca uses los términos o promesas prohibidas.\n- Menciona el precio solo si aparece como «Precio referencial».\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Descripciones de servicios\n- Descripción: Presentación detallada de servicios profesionales o técnicos ofrecidos por la PYME.\n- Estructura esperada: Título del servicio + Problema que resuelve + Alcance/Metodología + Beneficios + CTA\n- Objetivo o instrucción del usuario: Explicar en la página web cómo es la visita técnica y qué recibe el productor\n\n## Canal de publicación\n- Canal: Página Web / Landing Page\n- Longitud máxima sugerida: 5000 caracteres\n- Reglas de formato: Estructura jerárquica con H1 persuasivo, subtítulo de propuesta de valor, bloques de beneficios, prueba social y CTA.\n\n## Empresa\n- Nombre: AgroVerde Santa\n- Actividad económica: Agroindustria - insumos agrícolas\n- Descripción del negocio: Distribuidora de fertilizantes orgánicos y asesoría técnica para pequeños productores del valle del Santa.\n- Propuesta de valor: Insumos orgánicos con asesoría de campo incluida y entrega en chacra.\n- Ubicación: Valle del Santa, Áncash\n\n## Identidad de marca\n- Valores de marca: Sostenibilidad, cercanía con el productor y resultados en campo\n- Términos clave a priorizar: abono orgánico, suelo sano, asesoría en chacra\n- Estilo habitual de llamado a la acción: Llama o escribe para agendar una visita técnica\n\n## Público objetivo\n- Segmento: Pequeños productores agrícolas\n- Tipo de cliente: B2C\n- Perfil: Agricultores de 1 a 10 hectáreas en el valle del Santa (espárrago, maíz, palta)\n- Necesidades y problemas: Suelos desgastados, costo alto de fertilizantes y poca asistencia técnica\n- Motivaciones de compra: Resultados visibles en campo, precio y acompañamiento técnico\n\n## Producto o servicio\n- Tipo: Servicio\n- Nombre: Asesoría técnica en chacra\n- Categoría: Asesoría\n- Descripción: Visita de un técnico agrónomo para evaluar el suelo y el plan de fertilización.\n- Características o alcance: Diagnóstico visual del cultivo, toma de muestra de suelo y recomendaciones escritas.\n- Beneficios: Decisiones de fertilización mejor informadas.\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono de comunicación: Técnico y confiable\n- Estilo de redacción: Directo, con datos prácticos para el agricultor\n- Términos o promesas prohibidas: No prometer porcentajes de aumento de cosecha; no afirmar que reemplaza todo fertilizante químico",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1116,
+            "prompt_tokens": 816,
+            "completion_tokens": 231,
+            "created_at": "2026-12-25T21:49:16-05:00",
+            "updated_at": "2026-12-25T21:49:17-05:00",
+            "output": {
+                "generated_title": "Asesoría técnica en chacra para mejorar tus cultivos en el valle del Santa",
+                "content_body": "En AgroVerde Santa sabemos que los pequeños productores del valle del Santa enfrentan desafíos constantes debido a suelos desgastados, el costo alto de fertilizantes y la falta de asistencia técnica adecuada. Para resolver esta necesidad, ofrecemos nuestro servicio de asesoría técnica en chacra, diseñado especialmente para agricultores de espárrago, maíz y palta. Durante la visita, un técnico agrónomo acude directamente a tu terreno para realizar un diagnóstico visual del cultivo, una toma de muestra de suelo y entregar recomendaciones escritas sobre el plan de fertilización. Con este acompañamiento, obtienes decisiones de fertilización mejor informadas, logrando un suelo sano y aplicando abono orgánico de manera eficiente.",
+                "call_to_action": "Llama o escribe para agendar una visita técnica",
+                "hashtags_or_keywords": "#AgroVerdeSanta #AsesoriaEnChacra #SueloSano #AbonoOrganico #AgriculturaSanta"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-06",
+            "prompt_strategy": "baseline_generic",
+            "status": "failed",
+            "error_message": "La API de Gemini respondió con error 503. Detalle: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "user_instruction": "Dar a conocer el fertilizante entre productores jóvenes del valle",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Publicaciones para redes sociales",
+                "catalog_item": {
+                    "name": "Fertilizante orgánico foliar"
+                },
+                "instruction": "Dar a conocer el fertilizante entre productores jóvenes del valle"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe publicaciones para redes sociales para promocionar «Fertilizante orgánico foliar». Dar a conocer el fertilizante entre productores jóvenes del valle.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1089,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "created_at": "2026-12-25T21:50:06-05:00",
+            "updated_at": "2026-12-25T21:50:07-05:00",
+            "output": null
+        },
+        {
+            "experiment_case_code": "CASO-08",
+            "prompt_strategy": "structured_template",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Conseguir que bodegas y librerías consulten por equipos lentos",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": {
+                    "name": "Anuncios publicitarios",
+                    "expected_structure": "Titular principal + Texto primario + Descripción corta + Botón CTA"
+                },
+                "channel": {
+                    "name": "Facebook Comercial",
+                    "max_length_chars": 1500,
+                    "formatting_guidelines": "Tono conversacional y cercano, enfoque en beneficios prácticos, enlace o contacto directo por mensaje."
+                },
+                "catalog_item": {
+                    "name": "Formateo e instalación de programas"
+                },
+                "tone": "Profesional y cercano",
+                "instruction": "Conseguir que bodegas y librerías consulten por equipos lentos"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\n- Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.\n- Escribe en español claro y natural.\n- Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.\n- Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.\n- No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.\n- Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\n## Tarea\n- Tipo de contenido: Anuncios publicitarios\n- Descripción: Textos cortos de alta conversión para pauta digital en buscadores o redes sociales.\n- Estructura esperada: Titular principal + Texto primario + Descripción corta + Botón CTA\n- Objetivo o instrucción del usuario: Conseguir que bodegas y librerías consulten por equipos lentos\n\n## Canal de publicación\n- Canal: Facebook Comercial\n- Longitud máxima sugerida: 1500 caracteres\n- Reglas de formato: Tono conversacional y cercano, enfoque en beneficios prácticos, enlace o contacto directo por mensaje.\n\n## Producto o servicio\n- Nombre: Formateo e instalación de programas\n\n## Indicaciones de redacción (aplícalas, no las menciones)\n- Tono: Profesional y cercano",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1508,
+            "prompt_tokens": 363,
+            "completion_tokens": 196,
+            "created_at": "2026-12-25T21:50:11-05:00",
+            "updated_at": "2026-12-25T21:50:13-05:00",
+            "output": {
+                "generated_title": "¡Dale una nueva vida a las computadoras de tu negocio con nuestro servicio de formateo!",
+                "content_body": "Hola, vecino emprendedor. Sabemos que en tu bodega o librería el tiempo vale oro. Si tus equipos están lentos, se congelan a mitad de una venta o demoran en abrir tus programas de inventario, es momento de actuar. Con nuestro servicio especializado de formateo e instalación de programas, dejamos tus computadoras rápidas y listas para trabajar sin interrupciones. Olvídate de los retrasos y atiende a tus clientes con la agilidad que se merecen.",
+                "call_to_action": "Escríbenos por mensaje directo para agilizar tus equipos hoy mismo.",
+                "hashtags_or_keywords": "#SoporteTecnicoPeru #EmprendedoresPeruanos #BodegasPeru #LibreriasPeru #FormateoDePCs"
+            }
+        },
+        {
+            "experiment_case_code": "CASO-06",
+            "prompt_strategy": "baseline_generic",
+            "status": "failed",
+            "error_message": "La API de Gemini respondió con error 503. Detalle: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "user_instruction": "Dar a conocer el fertilizante entre productores jóvenes del valle",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Publicaciones para redes sociales",
+                "catalog_item": {
+                    "name": "Fertilizante orgánico foliar"
+                },
+                "instruction": "Dar a conocer el fertilizante entre productores jóvenes del valle"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe publicaciones para redes sociales para promocionar «Fertilizante orgánico foliar». Dar a conocer el fertilizante entre productores jóvenes del valle.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1411,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "created_at": "2026-12-25T21:51:02-05:00",
+            "updated_at": "2026-12-25T21:51:04-05:00",
+            "output": null
+        },
+        {
+            "experiment_case_code": "CASO-06",
+            "prompt_strategy": "baseline_generic",
+            "status": "completed",
+            "error_message": null,
+            "user_instruction": "Dar a conocer el fertilizante entre productores jóvenes del valle",
+            "compiled_context_json": {
+                "prompt_version": "prompts-v2",
+                "content_type": "Publicaciones para redes sociales",
+                "catalog_item": {
+                    "name": "Fertilizante orgánico foliar"
+                },
+                "instruction": "Dar a conocer el fertilizante entre productores jóvenes del valle"
+            },
+            "final_prompt_sent": "[INSTRUCCIÓN DE SISTEMA]\nResponde en español. Devuelve únicamente un objeto JSON con los campos \"titulo\", \"cuerpo\", \"llamado_accion\" y \"hashtags\". En \"hashtags\" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.\n\n[MENSAJE]\nEscribe publicaciones para redes sociales para promocionar «Fertilizante orgánico foliar». Dar a conocer el fertilizante entre productores jóvenes del valle.",
+            "llm_provider": "google_gemini",
+            "llm_model": "gemini-3.5-flash-lite",
+            "temperature": 0.7,
+            "response_time_ms": 1590,
+            "prompt_tokens": 112,
+            "completion_tokens": 160,
+            "created_at": "2026-12-25T21:52:00-05:00",
+            "updated_at": "2026-12-25T21:52:01-05:00",
+            "output": {
+                "generated_title": "¡Revoluciona tus cultivos con el poder de la naturaleza!",
+                "content_body": "Hola, productores jóvenes del valle. Es hora de llevar sus cosechas al siguiente nivel sin dañar la tierra. Nuestro fertilizante orgánico foliar está diseñado para nutrir tus plantas de manera directa y rápida, mejorando su resistencia y aumentando tu producción de forma sostenible. ¡Apuesta por el campo del futuro!",
+                "call_to_action": "Envíanos un mensaje directo hoy mismo para pedir tu muestra y descubre la diferencia en tu próxima cosecha.",
+                "hashtags_or_keywords": "#AgriculturaOrgánica #ProductoresJóvenes #FertilizanteFoliar #CampoMexicano #CultivoSostenible"
+            }
+        }
+    ]
+}

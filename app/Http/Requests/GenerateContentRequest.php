@@ -2,7 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Models\CommunicationChannel;
 use App\Models\ContentRequest;
+use App\Models\ContentType;
+use App\Services\Ai\GenerationInput;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -32,7 +35,8 @@ class GenerateContentRequest extends FormRequest
             'user_instruction' => ['required', 'string', 'min:10', 'max:1000'],
             'prompt_strategy' => ['required', Rule::in(array_keys(ContentRequest::STRATEGIES))],
             'experiment' => ['nullable', 'boolean'],
-            'experiment_case_code' => ['nullable', 'string', 'max:50', 'regex:/^[A-Z0-9][A-Z0-9_-]*$/'],
+            'experiment_case_code' => ['nullable', 'string', 'max:50', 'regex:/^[A-Z0-9][A-Z0-9_-]*$/',
+                Rule::notIn(ContentRequest::studyCaseCodes())],
         ];
     }
 
@@ -52,6 +56,26 @@ class GenerateContentRequest extends FormRequest
 
     public function messages(): array
     {
-        return ['experiment_case_code.regex' => 'El código de caso solo admite letras, números, guiones y guiones bajos.'];
+        return [
+            'experiment_case_code.regex' => 'El código de caso solo admite letras, números, guiones y guiones bajos.',
+            'experiment_case_code.not_in' => 'Ese código está reservado para los casos del estudio. Usa otro.',
+        ];
+    }
+
+    /** Datos validados, ya limitados a la empresa del usuario, listos para construir el prompt. */
+    public function toGenerationInput(): GenerationInput
+    {
+        $company = $this->user()->currentCompany()->load('brandIdentity');
+        $data = $this->validated();
+
+        return new GenerationInput(
+            company: $company,
+            contentType: ContentType::findOrFail($data['content_type_id']),
+            catalogItem: $company->catalogItems()->findOrFail($data['catalog_item_id']),
+            audience: $company->targetAudiences()->findOrFail($data['target_audience_id']),
+            channel: isset($data['communication_channel_id']) ? CommunicationChannel::find($data['communication_channel_id']) : null,
+            campaign: isset($data['campaign_id']) ? $company->campaigns()->find($data['campaign_id']) : null,
+            instruction: $data['user_instruction'],
+        );
     }
 }

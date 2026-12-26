@@ -5,7 +5,7 @@
 @php($pct = fn ($v) => $v === null ? '—' : number_format($v * 100, 0).' %')
 <div class="page-head">
     <div><span class="eyebrow">@include('partials.icon', ['name' => 'chart']) Investigación</span><h1>Resultados por estrategia de prompt</h1>
-        <p class="muted">{{ $scoped ? 'Datos de tu empresa.' : 'Datos de todas las empresas.' }} Casos experimentales: {{ $cases }}.</p></div>
+        <p class="muted">Casos del estudio: {{ $cases }} de {{ $totalCases }}{{ $scoped ? ' (solo los de tu empresa)' : '' }}. El contenido generado fuera del estudio no se cuenta aquí.</p></div>
 </div>
 <div class="alert alert-warning"><strong>Resultados preliminares.</strong> Se calculan sobre los registros disponibles; no son concluyentes hasta completar el conjunto de casos del estudio. Las empresas sintéticas están incluidas y deben declararse como tales.</div>
 <div class="card">

@@ -15,7 +15,9 @@ class CatalogItemRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $this->merge(['is_active' => $this->boolean('is_active')]);
+        // En el formulario web, una casilla sin marcar no se envía. En la API, omitir el campo no lo cambia.
+        $default = $this->is('api/*') ? ($this->route('item')?->is_active ?? true) : false;
+        $this->merge(['is_active' => $this->boolean('is_active', $default)]);
     }
 
     public function rules(): array

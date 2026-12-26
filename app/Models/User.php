@@ -7,14 +7,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    use Notifiable;
+    use HasApiTokens, Notifiable;
 
     public const ADMIN = 'admin';
+
     public const MANAGER = 'pyme_manager';
+
     public const CREATOR = 'content_creator';
+
     public const EVALUATOR = 'evaluator';
 
     protected $fillable = ['role_id', 'company_id', 'name', 'email', 'password', 'is_active'];
@@ -28,6 +32,16 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_active' => 'boolean',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        // Cambiar la contraseña anula los tokens de API emitidos con la anterior.
+        static::updated(function (User $user) {
+            if ($user->wasChanged('password')) {
+                $user->tokens()->delete();
+            }
+        });
     }
 
     public function role(): BelongsTo

@@ -53,7 +53,7 @@ class ProfileCrudTest extends TestCase
     public function test_producto_con_contenido_generado_se_desactiva_en_lugar_de_eliminarse(): void
     {
         [$manager, $company, $audience, $item] = $this->managerWithCompany();
-        ContentRequest::create(['company_id' => $company->id, 'user_id' => $manager->id, 'content_type_id' => 1, 'catalog_item_id' => $item->id,
+        ContentRequest::create(['company_id' => $company->id, 'user_id' => $manager->id, 'content_type_id' => \App\Models\ContentType::value('id'), 'catalog_item_id' => $item->id,
             'prompt_strategy' => 'baseline_generic', 'user_instruction' => 'x', 'final_prompt_sent' => 'x', 'llm_model' => 'm', 'status' => 'completed']);
 
         $this->actingAs($manager)->delete(route('catalog.destroy', $item))->assertSessionHas('warning');

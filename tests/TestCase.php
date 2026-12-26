@@ -3,6 +3,7 @@
 namespace Tests;
 
 use App\Models\Company;
+use App\Models\ContentType;
 use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\CatalogSeeder;
@@ -86,7 +87,7 @@ abstract class TestCase extends BaseTestCase
         return [
             'catalog_item_id' => $item->id,
             'target_audience_id' => $audience->id,
-            'content_type_id' => 1,
+            'content_type_id' => ContentType::where('slug', 'social_media_post')->value('id'),
             'user_instruction' => 'Conseguir consultas sobre el servicio',
             'prompt_strategy' => 'contextualized_pyme',
             ...$extra,

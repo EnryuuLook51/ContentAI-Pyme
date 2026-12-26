@@ -59,7 +59,7 @@ php artisan key:generate
 
    Para empezar de cero: `php artisan migrate:fresh --seed` (borra todos los datos).
 
-Las migraciones están en `database/migrations` y reproducen el esquema de `BaseDatos/contentai_pyme_avance2.sql`.
+Las migraciones están en `database/migrations` y reproducen el esquema de `BaseDatos/contentai_pyme_final.sql`.
 
 ### Inteligencia artificial (Google Gemini)
 
@@ -92,7 +92,7 @@ Abre <http://localhost:8000>.
 
 ### Cuentas de demostración
 
-Contraseña de todas las cuentas: `Demo2026!` (solo para uso local).
+En una instalación local, la contraseña de todas las cuentas es `Demo2026!`. En un despliegue público (`APP_ENV=production` o Railway) esa contraseña no se usa: define la variable `DEMO_PASSWORD` con la que quieras para estas cuentas.
 
 | Rol | Correo | Empresa |
 |---|---|---|
@@ -104,9 +104,19 @@ Contraseña de todas las cuentas: `Demo2026!` (solo para uso local).
 
 TecnoBarrio y AgroVerde Santa son **casos sintéticos** (`companies.is_synthetic = 1`): datos ficticios que no deben presentarse como observaciones reales.
 
+El seeder se puede ejecutar en cada despliegue: no repone la contraseña, el rol ni el estado de una cuenta que ya existe. La única excepción es que, con `DEMO_PASSWORD` definida, reemplaza la contraseña `Demo2026!` en las cuentas de un despliegue público que todavía la conserven. Después puedes cambiar cada contraseña en «Usuarios» y se mantiene.
+
+## API REST
+
+La API está en `/api/v1` y usa tokens «Bearer» (Laravel Sanctum). Permite iniciar sesión, administrar el catálogo, generar contenido con la IA, consultar el historial y leer los resultados del estudio. La documentación completa, con ejemplos, está en [`docs/API.md`](docs/API.md).
+
 ## Estudio experimental
 
 Los casos del estudio están en `database/experimento/casos.json` (12 casos sobre las empresas sintéticas).
+
+`php artisan db:seed` carga las 40 llamadas reales a Gemini del estudio (36 completadas y 4 fallidas que se repitieron), guardadas en `database/experimento/generaciones.json`. El panel «Resultados» cuenta solo esos casos con la versión actual del prompt; lo que se genera en el uso normal no entra en los promedios, y los códigos `CASO-01` a `CASO-12` están reservados.
+
+Para generar los textos otra vez desde cero, carga los datos sin el estudio (`php artisan migrate:fresh`, `php artisan db:seed --class=CatalogSeeder` y `php artisan db:seed --class=DemoSeeder`) y luego ejecuta:
 
 ```bash
 php artisan contentai:experimento          # genera cada caso con las 3 estrategias (API real)
@@ -122,7 +132,7 @@ El comando no repite los casos que ya están completos con la versión actual de
 php artisan test
 ```
 
-Las 38 pruebas usan SQLite en memoria y sustituyen la API de Gemini con `Http::fake()`, de modo que no consumen cuota ni necesitan clave. Cubren autenticación, roles, aislamiento entre empresas, CRUD, validaciones, generación con las tres estrategias, fallos de la API, límite de solicitudes, versiones, aprobación y evaluación.
+Las 54 pruebas usan SQLite en memoria y sustituyen la API de Gemini con `Http::fake()`, de modo que no consumen cuota ni necesitan clave. Cubren autenticación, roles, aislamiento entre empresas, CRUD, validaciones, generación con las tres estrategias, fallos de la API, límite de solicitudes, versiones, aprobación, evaluación, API REST, cuentas de demostración y resultados del estudio.
 
 ## Arquitectura
 
@@ -156,6 +166,7 @@ Navegador ──HTTP──▶ routes/web.php ──▶ Middleware (auth, active,
 
 ## Seguridad
 
+- API con tokens que vencen a los 7 días, guardados como hash; se anulan al cerrar sesión o cambiar la contraseña.
 - Contraseñas con hash bcrypt; sesiones con regeneración al iniciar sesión.
 - Protección CSRF en todos los formularios (token de Laravel).
 - Consultas con Eloquent y parámetros enlazados (sin SQL concatenado).

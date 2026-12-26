@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Services\Ai\PromptBuilder;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -31,6 +33,19 @@ class ContentRequest extends Model
     protected function casts(): array
     {
         return ['compiled_context_json' => 'array', 'temperature' => 'decimal:2'];
+    }
+
+    /** Códigos de los casos del estudio (database/experimento/casos.json). */
+    public static function studyCaseCodes(): array
+    {
+        return array_column(json_decode(file_get_contents(database_path('experimento/casos.json')), true)['casos'], 'codigo');
+    }
+
+    /** Solo el estudio: sus casos, generados con la versión actual del prompt. */
+    public function scopeStudy(Builder $query): void
+    {
+        $query->whereIn('experiment_case_code', self::studyCaseCodes())
+            ->where('compiled_context_json->prompt_version', PromptBuilder::VERSION);
     }
 
     public function company(): BelongsTo

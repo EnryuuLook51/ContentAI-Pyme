@@ -65,6 +65,8 @@ class AppServiceProvider extends ServiceProvider
                 ->firstOrFail();
         });
 
+        RateLimiter::for('api', fn (Request $r) => Limit::perMinute(60)->by($r->user()?->id ?: $r->ip()));
+
         // Límite de generaciones por usuario para controlar el costo de la API.
         RateLimiter::for('ai-generation', fn (Request $r) => Limit::perMinute((int) config('services.gemini.requests_per_minute'))
             ->by($r->user()?->id ?: $r->ip()));

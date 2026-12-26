@@ -2,15 +2,21 @@
 
 namespace Database\Seeders;
 
+use App\Models\CommunicationChannel;
 use App\Models\Company;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 /**
  * Cuentas y empresas de demostración. Todas las empresas son CASOS SINTÉTICOS (is_synthetic = 1):
  * datos ficticios para pruebas, que no deben presentarse como observaciones reales.
- * Contraseña de todas las cuentas: Demo2026!  (solo para uso local)
+ *
+ * Contraseña: DEMO_PASSWORD si está definida; en local, Demo2026!. El seeder se ejecuta en cada despliegue,
+ * así que nunca repone la contraseña, el rol ni el estado de una cuenta que ya existe. La única excepción:
+ * en un despliegue público con DEMO_PASSWORD, reemplaza la contraseña pública si alguna cuenta aún la conserva.
  */
 class DemoSeeder extends Seeder
 {
@@ -19,9 +25,9 @@ class DemoSeeder extends Seeder
     public function run(): void
     {
         $role = fn (string $slug) => Role::where('slug', $slug)->value('id');
-        $user = fn (string $email, string $name, string $slug, ?int $companyId = null) => User::updateOrCreate(
-            ['email' => $email],
-            ['name' => $name, 'role_id' => $role($slug), 'company_id' => $companyId, 'password' => self::PASSWORD, 'is_active' => true],
+        $user = fn (string $email, string $name, string $slug, ?int $companyId = null) => $this->account(
+            $email,
+            ['name' => $name, 'role_id' => $role($slug), 'company_id' => $companyId, 'is_active' => true],
         );
 
         $user('admin@contentai-pyme.local', 'Administrador ContentAI', User::ADMIN);
@@ -74,7 +80,7 @@ class DemoSeeder extends Seeder
             'price_reference' => 'Desde S/ 50 (referencial)',
         ]);
         $tecno->campaigns()->updateOrCreate(['name' => 'Equipos al día - Diciembre'], [
-            'target_audience_id' => $negocios->id, 'communication_channel_id' => \App\Models\CommunicationChannel::where('code', 'facebook')->value('id'),
+            'target_audience_id' => $negocios->id, 'communication_channel_id' => CommunicationChannel::where('code', 'facebook')->value('id'),
             'objective' => 'Conseguir consultas sobre el servicio de mantenimiento',
             'key_message' => 'Un mantenimiento a tiempo evita perder ventas por una computadora detenida.',
             'start_date' => '2026-12-01', 'end_date' => '2026-12-31', 'status' => 'active',
@@ -118,5 +124,33 @@ class DemoSeeder extends Seeder
             'features' => 'Diagnóstico visual del cultivo, toma de muestra de suelo y recomendaciones escritas.',
             'benefits' => 'Decisiones de fertilización mejor informadas.',
         ]);
+    }
+
+    private function account(string $email, array $attributes): User
+    {
+        $public = (bool) config('app.public_deployment');
+        $configured = config('app.demo_password');
+        if ($public && $configured === self::PASSWORD) {
+            $configured = null; // la contraseña publicada en el README no sirve en un despliegue público
+        }
+
+        $user = User::where('email', $email)->first();
+        if ($user === null) {
+            if ($public && blank($configured)) {
+                $this->command?->warn("{$email}: creada con una contraseña aleatoria. Define DEMO_PASSWORD antes del primer despliegue para conocerla.");
+            }
+
+            return User::create(['email' => $email, ...$attributes, 'password' => $configured ?: ($public ? Str::random(40) : self::PASSWORD)]);
+        }
+
+        if ($public && Hash::check(self::PASSWORD, $user->password)) {
+            if (filled($configured)) {
+                $user->update(['password' => $configured]);
+            } else {
+                $this->command?->warn("{$email}: todavía usa la contraseña pública del README. Define DEMO_PASSWORD y vuelve a desplegar.");
+            }
+        }
+
+        return $user;
     }
 }

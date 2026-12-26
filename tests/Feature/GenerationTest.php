@@ -71,10 +71,10 @@ class GenerationTest extends TestCase
         [$manager, , $audience, $item] = $this->managerWithCompany();
         $this->fakeGemini();
 
-        $this->actingAs($manager)->post(route('generate.store'), $this->generationPayload($audience, $item, ['experiment' => '1', 'experiment_case_code' => 'caso-01']))
-            ->assertRedirect(route('contents.index', ['caso' => 'CASO-01']));
+        $this->actingAs($manager)->post(route('generate.store'), $this->generationPayload($audience, $item, ['experiment' => '1', 'experiment_case_code' => 'prueba-01']))
+            ->assertRedirect(route('contents.index', ['caso' => 'PRUEBA-01']));
 
-        $this->assertSame(3, ContentRequest::where('experiment_case_code', 'CASO-01')->count());
+        $this->assertSame(3, ContentRequest::where('experiment_case_code', 'PRUEBA-01')->count());
         $this->assertEqualsCanonicalizing(
             ['baseline_generic', 'structured_template', 'contextualized_pyme'],
             ContentRequest::pluck('prompt_strategy')->all(),

@@ -36,22 +36,12 @@ class GenerationController extends Controller
 
     public function store(GenerateContentRequest $request, ContentGenerationService $service): RedirectResponse
     {
-        $company = $this->company()->load('brandIdentity');
         $data = $request->validated();
-
-        $input = new GenerationInput(
-            company: $company,
-            contentType: ContentType::findOrFail($data['content_type_id']),
-            catalogItem: $company->catalogItems()->findOrFail($data['catalog_item_id']),
-            audience: $company->targetAudiences()->findOrFail($data['target_audience_id']),
-            channel: isset($data['communication_channel_id']) ? CommunicationChannel::find($data['communication_channel_id']) : null,
-            campaign: isset($data['campaign_id']) ? $company->campaigns()->find($data['campaign_id']) : null,
-            instruction: $data['user_instruction'],
-        );
+        $input = $request->toGenerationInput();
 
         if ($request->boolean('experiment')) {
             // Modo experimento: el mismo caso se genera con las tres estrategias para compararlas.
-            $code = $data['experiment_case_code'] ?? ('CASO-'.$company->id.'-'.now()->format('ymd-His').'-'.Str::upper(Str::random(3)));
+            $code = $data['experiment_case_code'] ?? ('CASO-'.$input->company->id.'-'.now()->format('ymd-His').'-'.Str::upper(Str::random(3)));
             $results = collect(array_keys(ContentRequest::STRATEGIES))
                 ->map(fn ($strategy) => $service->generate($request->user(), $input, $strategy, $code));
             $failed = $results->where('status', 'failed')->count();
