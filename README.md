@@ -114,7 +114,7 @@ La API está en `/api/v1` y usa tokens «Bearer» (Laravel Sanctum). Permite ini
 
 Los casos del estudio están en `database/experimento/casos.json` (12 casos sobre las empresas sintéticas).
 
-`php artisan db:seed` carga las 40 llamadas reales a Gemini del estudio (36 completadas y 4 fallidas que se repitieron), guardadas en `database/experimento/generaciones.json`. El panel «Resultados» cuenta solo esos casos con la versión actual del prompt; lo que se genera en el uso normal no entra en los promedios, y los códigos `CASO-01` a `CASO-12` están reservados.
+`php artisan db:seed` carga las 40 llamadas reales a Gemini del estudio (36 completadas y 4 fallidas que se repitieron), guardadas en `database/experimento/generaciones.json`. También carga las 108 notas de los 3 evaluadores (`evaluaciones.csv`, sin nombres ni comentarios). El panel «Resultados» cuenta solo esos casos con la versión actual del prompt; lo que se genera en el uso normal no entra en los promedios, y los códigos `CASO-01` a `CASO-12` están reservados.
 
 Para generar los textos otra vez desde cero, carga los datos sin el estudio (`php artisan migrate:fresh`, `php artisan db:seed --class=CatalogSeeder` y `php artisan db:seed --class=DemoSeeder`) y luego ejecuta:
 
