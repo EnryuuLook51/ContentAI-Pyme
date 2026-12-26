@@ -32,6 +32,14 @@ class PromptStrategiesTest extends TestCase
 
         foreach ([$base, $struct, $ctx] as $p) {
             $this->assertStringContainsString('"titulo"', $p->systemInstruction);
+            $this->assertStringContainsString('cada etiqueta empieza con «#»', $p->systemInstruction);
         }
+
+        // El tono y el estilo van al final, como indicaciones que no deben copiarse en el contenido.
+        foreach ([$struct, $ctx] as $p) {
+            $this->assertStringContainsString('aplícalas sin copiarlas', $p->systemInstruction);
+            $this->assertStringContainsString('## Indicaciones de redacción (aplícalas, no las menciones)', $p->prompt);
+        }
+        $this->assertGreaterThan(strpos($ctx->prompt, '## Producto o servicio'), strpos($ctx->prompt, '- Estilo de redacción'));
     }
 }

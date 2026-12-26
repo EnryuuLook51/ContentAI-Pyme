@@ -52,14 +52,17 @@ Artisan::command('contentai:experimento {caso? : Código de un caso concreto} {-
 
             continue;
         }
-        if (\App\Models\ContentRequest::where('experiment_case_code', $caso['codigo'])->where('status', 'completed')->count() >= 3) {
+        // Solo cuentan las salidas de la versión actual del prompt: si el prompt cambia, el caso se vuelve a generar.
+        $completed = fn () => \App\Models\ContentRequest::where('experiment_case_code', $caso['codigo'])->where('status', 'completed')
+            ->where('compiled_context_json->prompt_version', \App\Services\Ai\PromptBuilder::VERSION);
+        if ($completed()->distinct()->count('prompt_strategy') >= count($strategies)) {
             $this->line("{$caso['codigo']}: ya generado, se omite.");
 
             continue;
         }
         $input = new \App\Services\Ai\GenerationInput($company, $type, $item, $audience, $channel, null, $caso['instruccion']);
         foreach ($strategies as $s) {
-            $done = \App\Models\ContentRequest::where('experiment_case_code', $caso['codigo'])->where('prompt_strategy', $s)->where('status', 'completed')->exists();
+            $done = $completed()->where('prompt_strategy', $s)->exists();
             if ($done) {
                 continue;
             }
@@ -78,24 +81,28 @@ Artisan::command('contentai:experimento {caso? : Código de un caso concreto} {-
 
 /*
  * Exporta las generaciones del estudio y sus evaluaciones a CSV (storage/app/experimento/).
+ * Por defecto exporta solo la versión actual del prompt, para no mezclar salidas de versiones distintas.
  * Uso: php artisan contentai:exportar
+ *      php artisan contentai:exportar --todas    (incluye versiones anteriores del prompt)
  */
-Artisan::command('contentai:exportar', function () {
+Artisan::command('contentai:exportar {--todas : Incluye las salidas de versiones anteriores del prompt}', function () {
     $dir = storage_path('app/experimento');
     if (! is_dir($dir)) {
         mkdir($dir, 0755, true);
     }
     $reqs = \App\Models\ContentRequest::with(['company', 'contentType', 'catalogItem', 'communicationChannel', 'versions.evaluations'])
-        ->whereNotNull('experiment_case_code')->orderBy('experiment_case_code')->orderBy('prompt_strategy')->get();
+        ->whereNotNull('experiment_case_code')
+        ->when(! $this->option('todas'), fn ($q) => $q->where('compiled_context_json->prompt_version', \App\Services\Ai\PromptBuilder::VERSION))
+        ->orderBy('experiment_case_code')->orderBy('prompt_strategy')->get();
 
     $f = fopen("$dir/generaciones.csv", 'w');
     fwrite($f, "\xEF\xBB\xBF");
-    fputcsv($f, ['id', 'caso', 'empresa', 'sintetica', 'tipo', 'canal', 'producto', 'estrategia', 'estado', 'modelo', 'temperatura', 'tiempo_ms', 'tokens_entrada', 'tokens_salida', 'fecha', 'titulo', 'cuerpo', 'llamado_accion', 'hashtags', 'error']);
+    fputcsv($f, ['id', 'caso', 'empresa', 'sintetica', 'tipo', 'canal', 'producto', 'estrategia', 'estado', 'modelo', 'temperatura', 'tiempo_ms', 'tokens_entrada', 'tokens_salida', 'fecha', 'titulo', 'cuerpo', 'llamado_accion', 'hashtags', 'error', 'version_prompt']);
     foreach ($reqs as $r) {
         $v = $r->versions->firstWhere('version_number', 1);
         fputcsv($f, [$r->id, $r->experiment_case_code, $r->company->business_name, $r->company->is_synthetic ? 1 : 0, $r->contentType->name, $r->communicationChannel?->name,
             $r->catalogItem?->name, $r->prompt_strategy, $r->status, $r->llm_model, $r->temperature, $r->response_time_ms, $r->prompt_tokens, $r->completion_tokens,
-            $r->created_at->format('Y-m-d H:i:s'), $v?->generated_title, $v?->content_body, $v?->call_to_action, $v?->hashtags_or_keywords, $r->error_message]);
+            $r->created_at->format('Y-m-d H:i:s'), $v?->generated_title, $v?->content_body, $v?->call_to_action, $v?->hashtags_or_keywords, $r->error_message, $r->compiled_context_json['prompt_version'] ?? null]);
     }
     fclose($f);
 

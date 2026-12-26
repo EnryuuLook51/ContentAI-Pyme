@@ -106,7 +106,7 @@ TecnoBarrio y AgroVerde Santa son **casos sintéticos** (`companies.is_synthetic
 
 ## Estudio experimental
 
-Los casos del estudio están en `database/experimento/casos.json` (6 casos sobre las empresas sintéticas).
+Los casos del estudio están en `database/experimento/casos.json` (12 casos sobre las empresas sintéticas).
 
 ```bash
 php artisan contentai:experimento          # genera cada caso con las 3 estrategias (API real)
@@ -114,7 +114,7 @@ php artisan contentai:experimento CASO-01  # solo un caso
 php artisan contentai:exportar             # CSV en storage/app/experimento/
 ```
 
-El comando no repite los casos que ya están completos; si la API responde con límite de solicitudes, vuelve a ejecutarlo más tarde. Las evaluaciones las hacen personas con la cuenta de evaluador (menú «Evaluación ciega»); no se generan automáticamente.
+El comando no repite los casos que ya están completos con la versión actual del prompt (`PromptBuilder::VERSION`); si el prompt cambia, los vuelve a generar. La exportación incluye solo esa versión, salvo que se use `--todas`. Además, si la API responde con límite de solicitudes, vuelve a ejecutarlo más tarde. Las evaluaciones las hacen personas con la cuenta de evaluador (menú «Evaluación ciega»); no se generan automáticamente.
 
 ## Pruebas
 
@@ -122,7 +122,7 @@ El comando no repite los casos que ya están completos; si la API responde con l
 php artisan test
 ```
 
-Las 36 pruebas usan SQLite en memoria y sustituyen la API de Gemini con `Http::fake()`, de modo que no consumen cuota ni necesitan clave. Cubren autenticación, roles, aislamiento entre empresas, CRUD, validaciones, generación con las tres estrategias, fallos de la API, límite de solicitudes, versiones, aprobación y evaluación.
+Las 38 pruebas usan SQLite en memoria y sustituyen la API de Gemini con `Http::fake()`, de modo que no consumen cuota ni necesitan clave. Cubren autenticación, roles, aislamiento entre empresas, CRUD, validaciones, generación con las tres estrategias, fallos de la API, límite de solicitudes, versiones, aprobación y evaluación.
 
 ## Arquitectura
 

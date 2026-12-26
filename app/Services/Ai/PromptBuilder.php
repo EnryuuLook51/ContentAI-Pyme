@@ -10,12 +10,17 @@ use InvalidArgumentException;
  *  - structured_template:  plantilla con rol, reglas, estructura esperada y canal, sin perfil de la empresa.
  *  - contextualized_pyme:  plantilla estructurada + perfil de la PYME (empresa, marca, público, producto y campaña).
  * Las tres estrategias piden la misma salida JSON para poder comparar y guardar los resultados.
+ *
+ * v2: el tono y el estilo van en una sección de indicaciones que no debe copiarse en el texto,
+ * y se fija el formato de los hashtags (la v1 filtraba frases del prompt y devolvía etiquetas sin «#»).
  */
 class PromptBuilder
 {
-    public const VERSION = 'prompts-v1';
+    public const VERSION = 'prompts-v2';
 
-    private const OUTPUT_RULE = 'Devuelve únicamente un objeto JSON con los campos "titulo", "cuerpo", "llamado_accion" y "hashtags" (etiquetas o palabras clave separadas por espacios; cadena vacía si no corresponden).';
+    private const OUTPUT_RULE = 'Devuelve únicamente un objeto JSON con los campos "titulo", "cuerpo", "llamado_accion" y "hashtags". En "hashtags" cada etiqueta empieza con «#», une sus palabras sin espacios ni guiones bajos (por ejemplo, #NegocioLocal) y se separa de la siguiente con un espacio; usa una cadena vacía si no corresponden.';
+
+    private const WRITING_SECTION = 'Indicaciones de redacción (aplícalas, no las menciones)';
 
     /** Esquema JSON de la respuesta (generationConfig.responseJsonSchema). */
     public static function responseSchema(): array
@@ -26,7 +31,7 @@ class PromptBuilder
                 'titulo' => ['type' => 'string', 'description' => 'Título, gancho o asunto del contenido'],
                 'cuerpo' => ['type' => 'string', 'description' => 'Texto principal del contenido'],
                 'llamado_accion' => ['type' => 'string', 'description' => 'Llamado a la acción final'],
-                'hashtags' => ['type' => 'string', 'description' => 'Etiquetas o palabras clave separadas por espacios'],
+                'hashtags' => ['type' => 'string', 'description' => 'Etiquetas que empiezan con #, sin guiones bajos y separadas por espacios; cadena vacía si no corresponden'],
             ],
             'required' => ['titulo', 'cuerpo', 'llamado_accion', 'hashtags'],
         ];
@@ -59,7 +64,7 @@ class PromptBuilder
     {
         $sections = $this->taskSections($in);
         $sections[] = $this->section('Producto o servicio', ['Nombre' => $in->catalogItem->name]);
-        $sections[] = $this->section('Tono', ['Tono' => 'Profesional y cercano']);
+        $sections[] = $this->section(self::WRITING_SECTION, ['Tono' => 'Profesional y cercano']);
 
         return new BuiltPrompt('structured_template', $this->systemRules(false), implode("\n\n", $sections), [
             'prompt_version' => self::VERSION,
@@ -87,12 +92,14 @@ class PromptBuilder
             'Ubicación' => $c->location,
             'Sitio web' => $c->website_url,
         ];
-        $brand = $b ? [
+        $writing = $b ? [
             'Tono de comunicación' => $b->communication_tone,
             'Estilo de redacción' => $b->writing_style,
+            'Términos o promesas prohibidas' => $b->restricted_terms,
+        ] : [];
+        $brand = $b ? [
             'Valores de marca' => $b->brand_values,
             'Términos clave a priorizar' => $b->key_terms,
-            'Términos o promesas prohibidas' => $b->restricted_terms,
             'Estilo habitual de llamado a la acción' => $b->default_cta_style,
         ] : [];
         $audience = $a ? [
@@ -131,13 +138,16 @@ class PromptBuilder
         if ($campaign) {
             $sections[] = $this->section('Campaña asociada', $campaign);
         }
+        if ($writing) {
+            $sections[] = $this->section(self::WRITING_SECTION, $writing);
+        }
 
         return new BuiltPrompt('contextualized_pyme', $this->systemRules(true), implode("\n\n", $sections), [
             'prompt_version' => self::VERSION,
             'content_type' => ['name' => $in->contentType->name, 'expected_structure' => $in->contentType->expected_structure],
             'channel' => $this->channelData($in),
             'company' => array_filter($company, fn ($v) => filled($v)),
-            'brand' => array_filter($brand, fn ($v) => filled($v)),
+            'brand' => array_filter([...$writing, ...$brand], fn ($v) => filled($v)),
             'audience' => array_filter($audience, fn ($v) => filled($v)),
             'catalog_item' => array_filter($product, fn ($v) => filled($v)),
             'campaign' => array_filter($campaign, fn ($v) => filled($v)),
@@ -151,6 +161,7 @@ class PromptBuilder
             'Eres un redactor publicitario que escribe contenido comercial para pequeñas y medianas empresas peruanas.',
             'Escribe en español claro y natural.',
             'Sigue la estructura esperada del tipo de contenido y las reglas del canal indicado.',
+            'Las indicaciones de redacción, la estructura esperada y las reglas del canal son instrucciones para ti: aplícalas sin copiarlas, nombrarlas ni describirlas en el contenido.',
             'No inventes precios, descuentos, promociones, garantías, cifras ni testimonios.',
         ];
         if ($withContext) {
