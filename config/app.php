@@ -130,6 +130,9 @@ return [
     'demo_password' => env('DEMO_PASSWORD'),
     'public_deployment' => env('APP_ENV', 'production') === 'production' || env('RAILWAY_ENVIRONMENT_NAME') !== null,
 
+    // Solicitudes de generación por día de la cuenta de prueba pública, para proteger la cuota de Gemini.
+    'public_account_daily_generations' => (int) env('PUBLIC_ACCOUNT_DAILY_GENERATIONS', 10),
+
     // Notas de los evaluadores del estudio que carga StudySeeder, si el archivo existe.
     'study_evaluations_file' => database_path('experimento/evaluaciones.csv'),
 

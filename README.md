@@ -102,6 +102,8 @@ En una instalación local, la contraseña de todas las cuentas es `Demo2026!`. E
 | Creador de contenido | creador@contentai-pyme.local | TecnoBarrio |
 | Evaluador | evaluador@contentai-pyme.local | — |
 
+Hay además una **cuenta de prueba pública**, que se puede compartir junto con el enlace de la app: `prueba@contentai-pyme.local`, contraseña `Prueba2026!`. Es gestora de una empresa sintética propia (Librería El Lápiz): no administra la plataforma, no ve los datos del estudio y puede hacer 10 solicitudes de generación por día (`PUBLIC_ACCOUNT_DAILY_GENERATIONS`). Cada despliegue restaura sus datos de ejemplo.
+
 TecnoBarrio y AgroVerde Santa son **casos sintéticos** (`companies.is_synthetic = 1`): datos ficticios que no deben presentarse como observaciones reales.
 
 El seeder se puede ejecutar en cada despliegue: no repone la contraseña, el rol ni el estado de una cuenta que ya existe. La única excepción es que, con `DEMO_PASSWORD` definida, reemplaza la contraseña `Demo2026!` en las cuentas de un despliegue público que todavía la conserven. Después puedes cambiar cada contraseña en «Usuarios» y se mantiene.
@@ -132,7 +134,7 @@ El comando no repite los casos que ya están completos con la versión actual de
 php artisan test
 ```
 
-Las 55 pruebas usan SQLite en memoria y sustituyen la API de Gemini con `Http::fake()`, de modo que no consumen cuota ni necesitan clave. Cubren autenticación, roles, aislamiento entre empresas, CRUD, validaciones, generación con las tres estrategias, fallos de la API, límite de solicitudes, versiones, aprobación, evaluación, API REST, cuentas de demostración y resultados del estudio.
+Las 57 pruebas usan SQLite en memoria y sustituyen la API de Gemini con `Http::fake()`, de modo que no consumen cuota ni necesitan clave. Cubren autenticación, roles, aislamiento entre empresas, CRUD, validaciones, generación con las tres estrategias, fallos de la API, límite de solicitudes, versiones, aprobación, evaluación, API REST, cuentas de demostración y resultados del estudio.
 
 ## Arquitectura
 

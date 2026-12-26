@@ -21,6 +21,9 @@ class User extends Authenticatable
 
     public const EVALUATOR = 'evaluator';
 
+    /** Cuenta de prueba con contraseña pública (PublicAccountSeeder). */
+    public const PUBLIC_ACCOUNT_EMAIL = 'prueba@contentai-pyme.local';
+
     protected $fillable = ['role_id', 'company_id', 'name', 'email', 'password', 'is_active'];
 
     protected $hidden = ['password', 'remember_token'];
